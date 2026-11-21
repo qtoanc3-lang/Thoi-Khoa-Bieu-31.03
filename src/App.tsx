@@ -46,7 +46,9 @@ import {
   formatDDMMYYYY,
   getVietnamToday,
   getVNDayOfWeek,
-  evaluateItemStatusOnDate
+  evaluateItemStatusOnDate,
+  getItemTimeRange,
+  getItemIcsTimes
 } from './data/scheduleData';
 
 interface ToastMessage {
@@ -383,7 +385,7 @@ export default function App() {
     } else {
       summary.items.forEach((it) => {
         const st = evaluateItemStatusOnDate(it, summary.dateISO);
-        const timeRange = it.session === 'SÁNG' ? '07h30–11h05' : '13h00–16h35';
+        const timeRange = getItemTimeRange(it);
         text += `• Buổi ${it.session} (${timeRange}): ${it.subject} (${it.groupBadge}) | ${it.room} | ${it.periods} [${st.label}]\n`;
       });
     }
@@ -510,8 +512,7 @@ export default function App() {
         cursor.setDate(cursor.getDate() + 1);
       }
 
-      const startTimeStr = item.session === 'SÁNG' ? '073000' : '130000';
-      const endTimeStr = item.session === 'SÁNG' ? '110500' : '163500';
+      const { start: startTimeStr, end: endTimeStr } = getItemIcsTimes(item);
 
       while (cursor <= endObj) {
         const y = cursor.getFullYear();
@@ -611,8 +612,8 @@ export default function App() {
     ctx.fillText(`ĐỐI TƯỢNG: ${groupName} · BÁC SĨ RĂNG HÀM MẶT`, width / 2, 150);
 
     ctx.fillStyle = '#e2e8f0';
-    ctx.font = '500 19px system-ui, -apple-system, sans-serif';
-    ctx.fillText('Giờ học: Sáng 07h30–11h05 · Chiều 13h00–16h35 · Tối 18h00–21h35 · Mã HP TH Hóa: 191393024', width / 2, 190);
+    ctx.font = '500 18px system-ui, -apple-system, sans-serif';
+    ctx.fillText('Giờ học LT & TH: Sáng 07:30–11:05 · Chiều 13:00–16:35 (Tiếng Anh đến 17:05) · Mã HP TH Hóa: 191393024', width / 2, 190);
 
     // Important note on chemistry & anatomy practical
     ctx.fillStyle = '#fed7aa';
@@ -681,9 +682,9 @@ export default function App() {
       ctx.font = 'bold 18px system-ui, -apple-system, sans-serif';
       ctx.fillText(item.session, (colX[1] + colX[2]) / 2, pillY + 24);
 
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = item.timeRange ? '#be123c' : '#475569';
       ctx.font = 'bold 15px monospace';
-      ctx.fillText(isMorning ? '07:30 – 11:05' : '13:00 – 16:35', (colX[1] + colX[2]) / 2, currentY + 88);
+      ctx.fillText(getItemTimeRange(item), (colX[1] + colX[2]) / 2, currentY + 88);
 
       // 3. Môn học
       ctx.textAlign = 'left';
@@ -761,7 +762,7 @@ export default function App() {
     ctx.font = '500 17px system-ui, -apple-system, sans-serif';
     ctx.fillText('• TH Hóa học (P. C606): Nhóm 6 học Sáng Thứ 2 | Nhóm 5 học Chiều Thứ 4 (8 tuần từ 09/11/2026).', colX[0] + 25, footerY + 68);
     ctx.fillText('• TH Giải phẫu (P. C402): Nhóm 6 học Chiều Thứ 4 | Nhóm 5 học Sáng Thứ 5 (6 tuần từ 26/10/2026).', colX[0] + 25, footerY + 96);
-    ctx.fillText('• Các phòng lý thuyết: LT Giải phẫu (D112), TNRHM (D202 - Sáng CN), Tiếng Anh 1 (C222), Tin 1 (D314), LT Hóa (C208).', colX[0] + 25, footerY + 124);
+    ctx.fillText('• Các phòng lý thuyết: LT Giải phẫu (D112), TNRHM (D202 - Sáng CN), Tiếng Anh 1 (C222, đến 17:05), Tin 1 (D314), LT Hóa (C208).', colX[0] + 25, footerY + 124);
 
     ctx.fillStyle = '#b45309';
     ctx.font = 'bold 17px system-ui, -apple-system, sans-serif';
@@ -1228,7 +1229,7 @@ export default function App() {
                                   : 'text-blue-700 dark:text-blue-400'
                               }
                             >
-                              {item.session} ({item.session === 'SÁNG' ? '07:30–11:05' : '13:00–16:35'})
+                              {item.session} ({getItemTimeRange(item)})
                             </span>
                             <span>·</span>
                             <span className={accent.groupText}>{item.groupBadge}</span>
@@ -1296,7 +1297,7 @@ export default function App() {
                                   : 'text-blue-700 dark:text-blue-400'
                               }
                             >
-                              {item.session} ({item.session === 'SÁNG' ? '07:30–11:05' : '13:00–16:35'})
+                              {item.session} ({getItemTimeRange(item)})
                             </span>
                             <span>·</span>
                             <span className={accent.groupText}>{item.groupBadge}</span>
@@ -1651,7 +1652,9 @@ export default function App() {
                         <div>
                           <div className="text-[11px] font-extrabold text-blue-700 dark:text-blue-400 mb-1.5 flex items-center gap-1">
                             <Sunset className="w-3.5 h-3.5" />
-                            <span>CHIỀU (13:00 – 16:35)</span>
+                            <span>
+                              {d.dayOfWeek === 5 ? 'CHIỀU (13:00 – 17:05 · Tiếng Anh)' : 'CHIỀU (13:00 – 16:35)'}
+                            </span>
                           </div>
                           {afternoonCards.length > 0 ? (
                             <div className="space-y-2">{afternoonCards}</div>
@@ -1740,8 +1743,8 @@ export default function App() {
                         <span className="font-mono text-[9px] font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                           {sessionKey === 'SÁNG' ? '07:30 – 11:05' : '13:00 – 16:35'}
                         </span>
-                        <span className="text-[8.5px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                          {sessionKey === 'SÁNG' ? '(Tiết 1 – 4)' : '(Tiết 7 – 10)'}
+                        <span className="text-[8.5px] font-semibold text-slate-500 dark:text-slate-400 leading-tight">
+                          {sessionKey === 'SÁNG' ? '(LT & TH)' : '(Tiếng Anh → 17:05)'}
                         </span>
                       </div>
                     </td>
@@ -1811,11 +1814,10 @@ export default function App() {
               <div className="border border-slate-300 rounded p-1 bg-white flex flex-col justify-between">
                 <div>
                   <div className="font-black text-slate-900 uppercase mb-0.5">
-                    ⏰ KHUNG GIỜ HỌC
+                    ⏰ KHUNG GIỜ HỌC (LT &amp; TH)
                   </div>
-                  <div>&bull; <strong>Sáng:</strong> 07:30 &ndash; 11:05 (Tiết 1 &ndash; 4)</div>
-                  <div>&bull; <strong>Chiều:</strong> 13:00 &ndash; 16:35 (Tiết 7 &ndash; 10)</div>
-                  <div>&bull; <strong>Tối:</strong> 18:00 &ndash; 21:35</div>
+                  <div>&bull; <strong>Lý thuyết:</strong> Sáng 07:30&ndash;11:05 | Chiều 13:00&ndash;16:35 <em>(Tiếng Anh đến 17:05)</em></div>
+                  <div>&bull; <strong>Thực hành:</strong> Sáng 07:30&ndash;11:05 | Chiều 13:00&ndash;16:35</div>
                 </div>
                 <div className="text-[8px] text-slate-500 pt-0.5 border-t border-slate-200 flex items-center justify-between">
                   <span>RM31.03 Khoa RHM - HUBT</span>
@@ -1850,6 +1852,38 @@ export default function App() {
               >
                 DS 27 SV
               </button>
+            </div>
+
+            {/* Khung giờ học Lý thuyết & Thực hành */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs tabular-nums">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1">
+                <div className="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <span>Giờ học Lý thuyết</span>
+                </div>
+                <div className="text-slate-700 dark:text-slate-300">
+                  • <strong>Buổi sáng:</strong> <span className="font-mono font-bold">07:30 – 11:05</span>
+                </div>
+                <div className="text-slate-700 dark:text-slate-300">
+                  • <strong>Buổi chiều:</strong> <span className="font-mono font-bold">13:00 – 16:35</span>{' '}
+                  <span className="text-rose-700 dark:text-rose-400 font-semibold">
+                    (Môn Tiếng Anh đến 17:05)
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1">
+                <div className="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
+                  <span>Giờ học Thực hành</span>
+                </div>
+                <div className="text-slate-700 dark:text-slate-300">
+                  • <strong>Buổi sáng:</strong> <span className="font-mono font-bold">07:30 – 11:05</span>
+                </div>
+                <div className="text-slate-700 dark:text-slate-300">
+                  • <strong>Buổi chiều:</strong> <span className="font-mono font-bold">13:00 – 16:35</span>
+                </div>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs tabular-nums">
@@ -2565,8 +2599,14 @@ export default function App() {
                               >
                                 {item.session}
                               </span>
-                              <div className="font-mono text-[9.5px] text-slate-500 dark:text-slate-400 font-semibold mt-0.5">
-                                {isMorning ? '07:30 – 11:05' : '13:00 – 16:35'}
+                              <div
+                                className={`font-mono text-[9.5px] font-semibold mt-0.5 ${
+                                  item.timeRange
+                                    ? 'text-rose-700 dark:text-rose-400 font-bold'
+                                    : 'text-slate-500 dark:text-slate-400'
+                                }`}
+                              >
+                                {getItemTimeRange(item)}
                               </div>
                             </td>
 
@@ -2626,7 +2666,10 @@ export default function App() {
                   <span>📌 LƯU Ý PHÂN PHÒNG HỌC &amp; THỰC HÀNH LỚP RM31.03:</span>
                 </div>
                 <div className="text-[11px] leading-relaxed">
-                  • <strong>Khung giờ học quy định:</strong> Sáng: <strong>07h30 – 11h05</strong> | Chiều: <strong>13h00 – 16h35</strong> | Tối: <strong>18h00 – 21h35</strong>.
+                  • <strong>Giờ học Lý thuyết:</strong> Sáng <strong>07:30 – 11:05</strong> | Chiều <strong>13:00 – 16:35</strong> <strong className="text-rose-700 dark:text-rose-300">(môn Tiếng Anh 1 học đến 17:05)</strong>.
+                </div>
+                <div className="text-[11px] leading-relaxed">
+                  • <strong>Giờ học Thực hành:</strong> Sáng <strong>07:30 – 11:05</strong> | Chiều <strong>13:00 – 16:35</strong>.
                 </div>
                 <div className="text-[11px] leading-relaxed">
                   • <strong>Thực hành Hóa học (P. C606):</strong> <strong className="text-rose-700 dark:text-amber-300">Nhóm 6 học Sáng Thứ 2 (07:30 – 11:05) | Nhóm 5 học Chiều Thứ 4 (13:00 – 16:35)</strong> (8 tuần từ 09/11/2026 – 02/01/2027).

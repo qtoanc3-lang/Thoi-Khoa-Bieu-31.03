@@ -44,6 +44,9 @@ export interface ScheduleItem {
   totalWeeks: number | null;
   durationText: string;
   colorTheme: ColorTheme;
+  timeRange?: string;
+  icsStart?: string;
+  icsEnd?: string;
 }
 
 export const STUDENTS_DATA: Student[] = [
@@ -299,7 +302,7 @@ export const SCHEDULE_ITEMS: ScheduleItem[] = [
     durationText: '6 tuần (26/10 – 05/12/2026)',
     colorTheme: 'amber'
   },
-  // THỨ NĂM - CHIỀU: HAT (Tiếng Anh 1) - Phòng C222
+  // THỨ NĂM - CHIỀU: HAT (Tiếng Anh 1) - Phòng C222 (13:00 – 17:05)
   {
     id: 'thu-chieu-hat',
     dayOfWeek: 5,
@@ -310,12 +313,15 @@ export const SCHEDULE_ITEMS: ScheduleItem[] = [
     groups: ['nhom5', 'nhom6'],
     groupBadge: 'Cả lớp (27 SV)',
     rosterKey: 'all',
-    periods: 'Theo lịch nhà C',
+    periods: '13:00 – 17:05 · Theo lịch nhà C',
     startDate: '2026-10-12',
     endDate: '2026-12-19',
     totalWeeks: null,
     durationText: 'Bắt đầu từ 12/10/2026',
-    colorTheme: 'rose'
+    colorTheme: 'rose',
+    timeRange: '13:00 – 17:05',
+    icsStart: '130000',
+    icsEnd: '170500'
   },
   // THỨ BẢY - SÁNG: TIN 1 (TINT) - Phòng D314
   {
@@ -472,5 +478,17 @@ export function evaluateItemStatusOnDate(item: ScheduleItem, targetDateStr: stri
     active: true,
     label: 'Đang học tuần này',
     textClass: 'text-emerald-700 dark:text-emerald-400'
+  };
+}
+
+export function getItemTimeRange(item: ScheduleItem): string {
+  if (item.timeRange) return item.timeRange;
+  return item.session === 'SÁNG' ? '07:30 – 11:05' : '13:00 – 16:35';
+}
+
+export function getItemIcsTimes(item: ScheduleItem): { start: string; end: string } {
+  return {
+    start: item.icsStart ?? (item.session === 'SÁNG' ? '073000' : '130000'),
+    end: item.icsEnd ?? (item.session === 'SÁNG' ? '110500' : '163500')
   };
 }
