@@ -1,23 +1,34 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
+
+/**
+ * Keeps root index.html pointing at ./public/gh-pages.{js,css} so GitHub Pages
+ * branch deployment works without a build step, while Vite dev & build compile
+ * directly from /src/main.tsx so updates are always immediate and never stale.
+ */
+function directSrcEntryPlugin(): Plugin {
+  return {
+    name: 'direct-src-entry',
+    transformIndexHtml(html) {
+      return html
+        .replace(/<link[^>]*href="\.\/public\/gh-pages\.css[^"]*"[^>]*\/?>/i, '')
+        .replace(
+          /<script[^>]*src="\.\/public\/gh-pages\.js[^"]*"[^>]*><\/script>/i,
+          '<script type="module" src="/src/main.tsx"></script>',
+        );
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
     base: './',
-    plugins: [react(), tailwindcss()],
+    plugins: [directSrcEntryPlugin(), react(), tailwindcss()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
-      },
-    },
-    build: {
-      rollupOptions: {
-        input: {
-          app: path.resolve(__dirname, 'index.html'),
-          bundle: path.resolve(__dirname, 'src/main.tsx'),
-        },
       },
     },
     server: {
