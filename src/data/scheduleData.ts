@@ -98,7 +98,7 @@ export const WEEKS_DATA: WeekData[] = [
     name: 'Lịch tổng quát toàn kỳ (12/10 – 19/12/2026)',
     shortTitle: 'Toàn học kỳ I',
     rangeText: '12/10 – 19/12/2026',
-    noteSummary: 'Hiển thị toàn bộ học phần Học kỳ I (N6: TH Hóa Sáng T2, TH GP Chiều T4 · N5: TH Hóa Chiều T4, TH GP Sáng T5). Nhấn vào tên nhóm để xem danh sách SV.',
+    noteSummary: 'Hiển thị toàn bộ học phần Học kỳ I (N5: TH Hóa HC Chiều T4, TH GP Sáng T5 · N6: TH GP Chiều T4, TH Hóa HC Sáng T5). Nhấn vào tên nhóm để xem danh sách SV.',
     start: '2026-10-12',
     end: '2026-12-20'
   },
@@ -167,71 +167,53 @@ export const WEEKS_DATA: WeekData[] = [
   },
   {
     id: '8',
-    name: 'Tuần 8 (30/11 – 06/12/2026) · Tuần cuối LT & TH Giải phẫu',
+    name: 'Tuần 8 (30/11 – 06/12/2026) · Bắt đầu Thực hành Hóa Hữu cơ (N5 Chiều T4, N6 Sáng T5)',
     shortTitle: 'Tuần 8',
     rangeText: '30/11 – 06/12/2026',
-    noteSummary: 'Tuần 8 là tuần học cuối của Lý thuyết Giải phẫu, Thực hành Giải phẫu (6 buổi) và Lý thuyết Hóa học.',
+    noteSummary: 'Tuần 8 bắt đầu Thực hành Hóa Hữu cơ (P. C606): Nhóm 5 học Chiều Thứ 4, Nhóm 6 học Sáng Thứ 5. Thực hành Giải phẫu (P. C402): Nhóm 5 học Sáng Thứ 5, Nhóm 6 học Chiều Thứ 4.',
     start: '2026-11-30',
     end: '2026-12-06'
   },
   {
     id: '9',
-    name: 'Tuần 9 (07/12 – 13/12/2026) · Còn TH Hóa học (Buổi 5/8)',
+    name: 'Tuần 9 (07/12 – 13/12/2026) · Học TH Hóa Hữu cơ (P. C606)',
     shortTitle: 'Tuần 9',
     rangeText: '07/12 – 13/12/2026',
-    noteSummary: 'LT Giải phẫu, TH Giải phẫu & LT Hóa học đã kết thúc (05/12). Học Thực hành Hóa học (Buổi 5/8) & các môn nhà C/D.',
+    noteSummary: 'Học Thực hành Hóa Hữu cơ (P. C606): Nhóm 5 Chiều Thứ 4, Nhóm 6 Sáng Thứ 5 & các môn lý thuyết còn lại.',
     start: '2026-12-07',
     end: '2026-12-13'
   },
   {
     id: '10',
-    name: 'Tuần 10 (14/12 – 20/12/2026) · Còn TH Hóa học (Buổi 6/8)',
+    name: 'Tuần 10 (14/12 – 20/12/2026) · Học TH Hóa Hữu cơ (P. C606)',
     shortTitle: 'Tuần 10',
     rangeText: '14/12 – 20/12/2026',
-    noteSummary: 'Tuần 10 học Thực hành Hóa học (Buổi 6/8) và hoàn thành các môn lý thuyết còn lại.',
+    noteSummary: 'Tuần 10 học Thực hành Hóa Hữu cơ (P. C606) và hoàn thành các môn lý thuyết còn lại.',
     start: '2026-12-14',
     end: '2026-12-20'
   },
   {
     id: '11',
-    name: 'Tuần 11 (21/12 – 27/12/2026) · Còn TH Hóa học (Buổi 7/8)',
+    name: 'Tuần 11 (21/12 – 27/12/2026) · Học TH Hóa Hữu cơ (P. C606)',
     shortTitle: 'Tuần 11',
     rangeText: '21/12 – 27/12/2026',
-    noteSummary: 'Tuần 11 học Thực hành Hóa học (Buổi 7/8) cho cả Nhóm 5 và Nhóm 6.',
+    noteSummary: 'Tuần 11 học Thực hành Hóa Hữu cơ (P. C606) cho cả Nhóm 5 (Chiều T4) và Nhóm 6 (Sáng T5).',
     start: '2026-12-21',
     end: '2026-12-27'
   },
   {
     id: '12',
-    name: 'Tuần 12 (28/12/2026 – 03/01/2027) · Tuần cuối TH Hóa học (Buổi 8/8)',
+    name: 'Tuần 12 (28/12/2026 – 03/01/2027) · Tuần cuối TH Hóa Hữu cơ (P. C606)',
     shortTitle: 'Tuần 12',
     rangeText: '28/12 – 03/01/2027',
-    noteSummary: 'Tuần 12 hoàn thành buổi cuối Thực hành Hóa học (Buổi 8/8) cho cả Nhóm 5 và Nhóm 6.',
+    noteSummary: 'Tuần 12 hoàn thành Thực hành Hóa Hữu cơ (P. C606) cho cả Nhóm 5 và Nhóm 6.',
     start: '2026-12-28',
     end: '2027-01-03'
   }
 ];
 
 export const SCHEDULE_ITEMS: ScheduleItem[] = [
-  // THỨ HAI - SÁNG: Nhóm 6 học Thực hành Hóa học (C606)
-  {
-    id: 'mon-sang-thhh-n6',
-    dayOfWeek: 2,
-    session: 'SÁNG',
-    subject: 'Thực hành Hóa học',
-    shortCode: 'TH HH',
-    room: 'Phòng C606',
-    groups: ['nhom6'],
-    groupBadge: 'Nhóm 6 (13 SV)',
-    rosterKey: 'nhom6',
-    periods: '4 tiết/buổi',
-    startDate: '2026-11-09',
-    endDate: '2027-01-02',
-    totalWeeks: 8,
-    durationText: '8 tuần (09/11/2026 – 02/01/2027)',
-    colorTheme: 'purple'
-  },
-  // THỨ HAI - CHIỀU
+  // THỨ HAI - CHIỀU: Lý thuyết Giải phẫu - Phòng D112
   {
     id: 'mon-chieu-ltgp',
     dayOfWeek: 2,
@@ -249,22 +231,22 @@ export const SCHEDULE_ITEMS: ScheduleItem[] = [
     durationText: '8 tuần (12/10 – 05/12/2026)',
     colorTheme: 'blue'
   },
-  // THỨ TƯ - CHIỀU: Nhóm 5 học Thực hành Hóa học (C606), Nhóm 6 học Thực hành Giải phẫu (C402)
+  // THỨ TƯ - CHIỀU: Nhóm 5 học Thực hành Hóa Hữu cơ (C606), Nhóm 6 học Thực hành Giải phẫu (C402)
   {
     id: 'wed-chieu-thhh-n5',
     dayOfWeek: 4,
     session: 'CHIỀU',
-    subject: 'Thực hành Hóa học',
-    shortCode: 'TH HH',
+    subject: 'Thực hành Hóa Hữu cơ',
+    shortCode: 'TH Hóa HC',
     room: 'Phòng C606',
     groups: ['nhom5'],
     groupBadge: 'Nhóm 5 (14 SV)',
     rosterKey: 'nhom5',
     periods: '4 tiết/buổi',
-    startDate: '2026-11-09',
+    startDate: '2026-11-30',
     endDate: '2027-01-02',
-    totalWeeks: 8,
-    durationText: '8 tuần (09/11/2026 – 02/01/2027)',
+    totalWeeks: null,
+    durationText: 'Bắt đầu từ 30/11/2026',
     colorTheme: 'purple'
   },
   {
@@ -284,7 +266,7 @@ export const SCHEDULE_ITEMS: ScheduleItem[] = [
     durationText: '6 tuần (26/10 – 05/12/2026)',
     colorTheme: 'amber'
   },
-  // THỨ NĂM - SÁNG: Nhóm 5 học Thực hành Giải phẫu (C402)
+  // THỨ NĂM - SÁNG: Nhóm 5 học Thực hành Giải phẫu (C402), Nhóm 6 học Thực hành Hóa Hữu cơ (C606)
   {
     id: 'thu-sang-thgp-n5',
     dayOfWeek: 5,
@@ -301,6 +283,23 @@ export const SCHEDULE_ITEMS: ScheduleItem[] = [
     totalWeeks: 6,
     durationText: '6 tuần (26/10 – 05/12/2026)',
     colorTheme: 'amber'
+  },
+  {
+    id: 'thu-sang-thhh-n6',
+    dayOfWeek: 5,
+    session: 'SÁNG',
+    subject: 'Thực hành Hóa Hữu cơ',
+    shortCode: 'TH Hóa HC',
+    room: 'Phòng C606',
+    groups: ['nhom6'],
+    groupBadge: 'Nhóm 6 (13 SV)',
+    rosterKey: 'nhom6',
+    periods: '4 tiết/buổi',
+    startDate: '2026-11-30',
+    endDate: '2027-01-02',
+    totalWeeks: null,
+    durationText: 'Bắt đầu từ 30/11/2026',
+    colorTheme: 'purple'
   },
   // THỨ NĂM - CHIỀU: HAT (Tiếng Anh 1) - Phòng C222 (13:00 – 17:05)
   {
@@ -443,13 +442,10 @@ export function evaluateItemStatusOnDate(item: ScheduleItem, targetDateStr: stri
   const endDate = parseDateLocal(item.endDate);
 
   if (targetDate < startDate) {
-    const isChemLab = item.id === 'mon-sang-thhh-n6' || item.id === 'wed-chieu-thhh-n5';
     return {
       status: 'upcoming',
       active: false,
-      label: isChemLab
-        ? `Đẩy sang tuần 09/11 (chưa có áo blouse)`
-        : `Chưa bắt đầu · Học từ ${formatDDMM(startDate)}`,
+      label: `Chưa bắt đầu · Học từ ${formatDDMM(startDate)}`,
       textClass: 'text-amber-700 dark:text-amber-400'
     };
   }

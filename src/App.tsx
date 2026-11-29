@@ -98,7 +98,7 @@ const THEME_ACCENTS: Record<
     roomChip: 'bg-purple-600 text-white',
     groupText: 'text-purple-900 dark:text-purple-300',
     dotColor: 'bg-purple-600',
-    label: 'TH Hóa học (C606)'
+    label: 'TH Hóa Hữu cơ (C606)'
   },
   emerald: {
     surface: 'bg-emerald-50/95 dark:bg-emerald-950/45',
@@ -174,9 +174,9 @@ export default function App() {
 
   const [weekFilter, setWeekFilter] = useState<string>(() => {
     const todayISO = formatDateISO(getVietnamToday());
-    // Cuối tuần Tuần 4 (07/11 - 08/11/2026): mở sẵn Tuần 5 (09/11 - 15/11) để SV xem ngay lịch tạm thời tuần tới
-    if (todayISO >= '2026-11-07' && todayISO <= '2026-11-08') {
-      return '5';
+    // Chủ Nhật cuối Tuần 7 (29/11/2026): mở sẵn Tuần 8 (30/11 - 06/12) để SV xem ngay lịch bắt đầu TH Hóa Hữu cơ
+    if (todayISO === '2026-11-29') {
+      return '8';
     }
     const matched = WEEKS_DATA.find((w) => w.id !== 'all' && todayISO >= w.start && todayISO <= w.end);
     return matched ? matched.id : 'all';
@@ -618,7 +618,7 @@ export default function App() {
     // Important note on chemistry & anatomy practical
     ctx.fillStyle = '#fed7aa';
     ctx.font = 'bold 18px system-ui, -apple-system, sans-serif';
-    ctx.fillText('⚡ TH Hóa (C606): N6 Sáng T2 | N5 Chiều T4 · TH GP (C402): N6 Chiều T4 | N5 Sáng T5', width / 2, 226);
+    ctx.fillText('⚡ TH Hóa Hữu cơ (C606): N5 Chiều T4 | N6 Sáng T5 · TH GP (C402): N5 Sáng T5 | N6 Chiều T4', width / 2, 226);
 
     // Table columns
     const tableTop = headerHeight + 25;
@@ -760,13 +760,13 @@ export default function App() {
 
     ctx.fillStyle = '#334155';
     ctx.font = '500 17px system-ui, -apple-system, sans-serif';
-    ctx.fillText('• TH Hóa học (P. C606): Nhóm 6 học Sáng Thứ 2 | Nhóm 5 học Chiều Thứ 4 (8 tuần từ 09/11/2026).', colX[0] + 25, footerY + 68);
-    ctx.fillText('• TH Giải phẫu (P. C402): Nhóm 6 học Chiều Thứ 4 | Nhóm 5 học Sáng Thứ 5 (6 tuần từ 26/10/2026).', colX[0] + 25, footerY + 96);
+    ctx.fillText('• TH Hóa Hữu cơ (P. C606): Nhóm 5 học Chiều Thứ 4 | Nhóm 6 học Sáng Thứ 5 (bắt đầu từ 30/11/2026).', colX[0] + 25, footerY + 68);
+    ctx.fillText('• TH Giải phẫu (P. C402): Nhóm 5 học Sáng Thứ 5 | Nhóm 6 học Chiều Thứ 4 (6 tuần từ 26/10/2026).', colX[0] + 25, footerY + 96);
     ctx.fillText('• Các phòng lý thuyết: LT Giải phẫu (D112), TNRHM (D202 - Sáng CN), Tiếng Anh 1 (C222, đến 17:05), Tin 1 (D314), LT Hóa (C208).', colX[0] + 25, footerY + 124);
 
     ctx.fillStyle = '#b45309';
     ctx.font = 'bold 17px system-ui, -apple-system, sans-serif';
-    ctx.fillText('• Lưu ý: Nhóm 6 (TH Hóa Sáng T2, TH GP Chiều T4) · Nhóm 5 (TH Hóa Chiều T4, TH GP Sáng T5) | TNRHM Sáng CN (D202).', colX[0] + 25, footerY + 152);
+    ctx.fillText('• Lưu ý: Nhóm 5 (TH Hóa HC Chiều T4, TH GP Sáng T5) · Nhóm 6 (TH GP Chiều T4, TH Hóa HC Sáng T5) | TNRHM Sáng CN (D202).', colX[0] + 25, footerY + 152);
 
     // Save as PNG
     const link = document.createElement('a');
@@ -1092,8 +1092,8 @@ export default function App() {
                   </div>
                   <p className="text-[11px] text-blue-100 mt-0.5 leading-snug">
                     {myStudent.group === 'nhom5'
-                      ? 'TH Hóa: Chiều T4 (C606) · TH Giải phẫu: Sáng T5 (C402)'
-                      : 'TH Hóa: Sáng T2 (C606) · TH Giải phẫu: Chiều T4 (C402)'}
+                      ? 'TH Hóa Hữu cơ: Chiều T4 (C606) · TH Giải phẫu: Sáng T5 (C402)'
+                      : 'TH Giải phẫu: Chiều T4 (C402) · TH Hóa Hữu cơ: Sáng T5 (C606)'}
                   </p>
                 </div>
               </div>
@@ -1796,8 +1796,8 @@ export default function App() {
                 <div className="font-black text-blue-950 uppercase mb-0.5">
                   📍 ĐỊA ĐIỂM &amp; PHÒNG HỌC
                 </div>
-                <div>&bull; <strong>TH Hóa học (C606):</strong> N6: Sáng T2 | N5: Chiều T4 (từ 09/11)</div>
-                <div>&bull; <strong>TH Giải phẫu (C402):</strong> N6: Chiều T4 | N5: Sáng T5 (từ 26/10)</div>
+                <div>&bull; <strong>TH Hóa Hữu cơ (C606):</strong> N5: Chiều T4 | N6: Sáng T5 (từ 30/11)</div>
+                <div>&bull; <strong>TH Giải phẫu (C402):</strong> N5: Sáng T5 | N6: Chiều T4 (từ 26/10)</div>
                 <div>&bull; <strong>LT Giải phẫu:</strong> Phòng D112 | <strong>LT Hóa:</strong> Phòng C208</div>
                 <div>&bull; <strong>TNRHM:</strong> Sáng CN (P. D202) | <strong>HAT:</strong> C222 | <strong>TINT:</strong> D314</div>
               </div>
@@ -1808,7 +1808,7 @@ export default function App() {
                 </div>
                 <div>&bull; <strong>Nhóm 5 (14 SV):</strong> STT 01 &rarr; 14 (Lê Phan An &rarr; Trương Hoàng Hiệp)</div>
                 <div>&bull; <strong>Nhóm 6 (13 SV):</strong> STT 01 &rarr; 13 (Lê Văn Hòe &rarr; Phạm Đường Vũ)</div>
-                <div className="text-amber-800 font-semibold italic mt-0.5">* N6: TH Hóa Sáng T2, TH GP Chiều T4 | N5: TH Hóa Chiều T4, TH GP Sáng T5.</div>
+                <div className="text-amber-800 font-semibold italic mt-0.5">* N5: TH Hóa HC Chiều T4, TH GP Sáng T5 | N6: TH GP Chiều T4, TH Hóa HC Sáng T5.</div>
               </div>
 
               <div className="border border-slate-300 rounded p-1 bg-white flex flex-col justify-between">
@@ -1943,31 +1943,31 @@ export default function App() {
 
               <div className="p-3 rounded-xl bg-purple-50/80 dark:bg-purple-950/35 border border-purple-200 dark:border-purple-800/70 space-y-1">
                 <div className="flex items-center justify-between font-extrabold text-purple-950 dark:text-purple-200">
-                  <span>Thực hành Hóa học (P. C606)</span>
+                  <span>Thực hành Hóa Hữu cơ (P. C606)</span>
                   <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-purple-600 text-white">
                     4 tiết
                   </span>
                 </div>
                 <p className="text-slate-700 dark:text-slate-300">
-                  • <strong>8 tuần</strong> (Từ 09/11 – 02/01/2027) ·{' '}
-                  <button
-                    type="button"
-                    onClick={() => openStudentModal('nhom6')}
-                    className="underline font-bold text-purple-900 dark:text-purple-300 cursor-pointer"
-                  >
-                    N6: Sáng T2
-                  </button>{' '}
-                  |{' '}
+                  • <strong>Bắt đầu từ 30/11/2026</strong> ·{' '}
                   <button
                     type="button"
                     onClick={() => openStudentModal('nhom5')}
                     className="underline font-bold text-purple-900 dark:text-purple-300 cursor-pointer"
                   >
                     N5: Chiều T4
+                  </button>{' '}
+                  |{' '}
+                  <button
+                    type="button"
+                    onClick={() => openStudentModal('nhom6')}
+                    className="underline font-bold text-purple-900 dark:text-purple-300 cursor-pointer"
+                  >
+                    N6: Sáng T5
                   </button>
                 </p>
                 <p className="text-[11px] font-semibold text-amber-800 dark:text-amber-300">
-                  📌 Nhóm 6 học Sáng Thứ 2 (07:30 – 11:05) | Nhóm 5 học Chiều Thứ 4 (13:00 – 16:35)
+                  📌 Nhóm 5 học Chiều Thứ 4 (13:00 – 16:35) | Nhóm 6 học Sáng Thứ 5 (07:30 – 11:05)
                 </p>
               </div>
             </div>
@@ -2672,10 +2672,10 @@ export default function App() {
                   • <strong>Giờ học Thực hành:</strong> Sáng <strong>07:30 – 11:05</strong> | Chiều <strong>13:00 – 16:35</strong>.
                 </div>
                 <div className="text-[11px] leading-relaxed">
-                  • <strong>Thực hành Hóa học (P. C606):</strong> <strong className="text-rose-700 dark:text-amber-300">Nhóm 6 học Sáng Thứ 2 (07:30 – 11:05) | Nhóm 5 học Chiều Thứ 4 (13:00 – 16:35)</strong> (8 tuần từ 09/11/2026 – 02/01/2027).
+                  • <strong>Thực hành Hóa Hữu cơ (P. C606):</strong> <strong className="text-rose-700 dark:text-amber-300">Nhóm 5 học Chiều Thứ 4 (13:00 – 16:35) | Nhóm 6 học Sáng Thứ 5 (07:30 – 11:05)</strong> (bắt đầu từ 30/11/2026).
                 </div>
                 <div className="text-[11px] leading-relaxed">
-                  • <strong>Thực hành Giải phẫu (P. C402):</strong> <strong className="text-rose-700 dark:text-amber-300">Nhóm 6 học Chiều Thứ 4 (13:00 – 16:35) | Nhóm 5 học Sáng Thứ 5 (07:30 – 11:05)</strong> (6 tuần từ 26/10 – 05/12/2026).
+                  • <strong>Thực hành Giải phẫu (P. C402):</strong> <strong className="text-rose-700 dark:text-amber-300">Nhóm 5 học Sáng Thứ 5 (07:30 – 11:05) | Nhóm 6 học Chiều Thứ 4 (13:00 – 16:35)</strong> (6 tuần từ 26/10 – 05/12/2026).
                 </div>
                 <div className="text-[11px] leading-relaxed">
                   • <strong>Danh mục phòng lý thuyết:</strong> LT Giải phẫu (P. D112), Thuật ngữ A-V RHM (P. D202 - Sáng CN), Tiếng Anh 1 HAT (P. C222), Tin học 1 TINT (P. D314), LT Hóa học (P. C208).
