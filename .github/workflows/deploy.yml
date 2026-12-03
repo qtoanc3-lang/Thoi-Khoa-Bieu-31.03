@@ -37,9 +37,14 @@ jobs:
 
       - name: Sync built assets for branch-based GitHub Pages
         run: |
+          cp dist/assets/index-*.js public/gh-pages.js
+          cp dist/assets/index-*.css public/gh-pages.css
+          cp dist/assets/index-*.js docs/gh-pages.js
+          cp dist/assets/index-*.css docs/gh-pages.css
+          touch .nojekyll docs/.nojekyll public/.nojekyll
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/gh-pages.js public/gh-pages.css docs/ .nojekyll
+          git add public/gh-pages.js public/gh-pages.css docs/gh-pages.js docs/gh-pages.css .nojekyll docs/.nojekyll public/.nojekyll
           if ! git diff --cached --quiet; then
             git commit -m "chore: auto-build gh-pages assets [skip ci]"
             git push

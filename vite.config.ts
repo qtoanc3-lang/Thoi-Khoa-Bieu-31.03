@@ -11,13 +11,16 @@ import {defineConfig, type Plugin} from 'vite';
 function directSrcEntryPlugin(): Plugin {
   return {
     name: 'direct-src-entry',
-    transformIndexHtml(html) {
-      return html
-        .replace(/<link[^>]*href="\.\/public\/gh-pages\.css[^"]*"[^>]*\/?>/i, '')
-        .replace(
-          /<script[^>]*src="\.\/public\/gh-pages\.js[^"]*"[^>]*><\/script>/i,
-          '<script type="module" src="/src/main.tsx"></script>',
-        );
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        return html
+          .replace(/<link[^>]*href="\.\/public\/gh-pages\.css[^"]*"[^>]*\/?>/i, '')
+          .replace(
+            /<script[^>]*src="\.\/public\/gh-pages\.js[^"]*"[^>]*><\/script>/i,
+            '<script type="module" src="/src/main.tsx"></script>',
+          );
+      },
     },
   };
 }
@@ -32,6 +35,7 @@ export default defineConfig(() => {
       },
     },
     server: {
+      allowedHosts: true as const,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
