@@ -98,7 +98,7 @@ export const WEEKS_DATA: WeekData[] = [
     name: 'Lịch tổng quát toàn kỳ (12/10 – 19/12/2026)',
     shortTitle: 'Toàn học kỳ I',
     rangeText: '12/10 – 19/12/2026',
-    noteSummary: 'Hiển thị toàn bộ học phần Học kỳ I (N5: TH Hóa HC Chiều T4, TH GP Sáng T5 · N6: TH GP thi chạy trạm Sáng T4, TH Hóa HC Sáng T5 · Khởi nghiệp Tin 1: Tối T5 P. D503 & Tin 2: Tối T7 P. D505 từ 17:30 · Học bù TA chuyên ngành: Sáng T6 04/12). Nhấn vào tên nhóm để xem danh sách SV.',
+    noteSummary: 'Hiển thị toàn bộ học phần Học kỳ I (N5: TH Hóa HC Chiều T4, TH GP Sáng T5 · N6: TH GP thi chạy trạm Sáng T4, TH Hóa HC Sáng T5, bù TH Hóa Sáng T2 07/12 · KN Tin 1: Tối T5 P. D503 & Tin 2: Tối T7 P. D505 từ 17:30 · Bù TA chuyên ngành: Chiều T4 09/12 & Sáng T6 11/12 kiểm tra nghe). Nhấn vào tên nhóm để xem danh sách SV.',
     start: '2026-10-12',
     end: '2026-12-20'
   },
@@ -176,10 +176,10 @@ export const WEEKS_DATA: WeekData[] = [
   },
   {
     id: '9',
-    name: 'Tuần 9 (07/12 – 13/12/2026) · TH Hóa Hữu cơ (C606) & Khởi nghiệp Tin 1–2 (D503, D505)',
+    name: 'Tuần 9 (07/12 – 13/12/2026) · Bù TH Hóa (N6 T2) & Bù TACN (T4, T6 KT Nghe)',
     shortTitle: 'Tuần 9',
     rangeText: '07/12 – 13/12/2026',
-    noteSummary: 'Học Thực hành Hóa Hữu cơ (P. C606): Nhóm 5 Chiều Thứ 4, Nhóm 6 Sáng Thứ 5; Khởi nghiệp Tin 1 Tối Thứ 5 (P. D503) & Khởi nghiệp Tin 2 Tối Thứ 7 (P. D505) từ 17:30 & các môn lý thuyết còn lại.',
+    noteSummary: 'Tuần 9: Nhóm 6 học bù Thực hành Hóa học Sáng Thứ 2 (07/12 · P. C606); Cả lớp học bù Tiếng Anh chuyên ngành Chiều Thứ 4 (09/12 · 13:00–17:05) & Sáng Thứ 6 (11/12 · Kiểm tra nghe); TH Hóa Hữu cơ (P. C606) N5 Chiều T4, N6 Sáng T5; Khởi nghiệp Tin 1 Tối T5 (P. D503) & Tin 2 Tối T7 (P. D505) từ 17:30.',
     start: '2026-12-07',
     end: '2026-12-13'
   },
@@ -213,6 +213,24 @@ export const WEEKS_DATA: WeekData[] = [
 ];
 
 export const SCHEDULE_ITEMS: ScheduleItem[] = [
+  // THỨ HAI - SÁNG: Nhóm 6 học bù Thực hành Hóa học (07/12/2026) - Phòng C606
+  {
+    id: 'mon-sang-thhh-n6-bu',
+    dayOfWeek: 2,
+    session: 'SÁNG',
+    subject: 'Thực hành Hóa học (Học bù)',
+    shortCode: 'TH Hóa (Bù)',
+    room: 'Phòng C606',
+    groups: ['nhom6'],
+    groupBadge: 'Nhóm 6 (13 SV)',
+    rosterKey: 'nhom6',
+    periods: 'Học bù 1 buổi · 4 tiết · 07/12/2026',
+    startDate: '2026-12-07',
+    endDate: '2026-12-07',
+    totalWeeks: 1,
+    durationText: 'Chỉ ngày 07/12/2026',
+    colorTheme: 'purple'
+  },
   // THỨ HAI - CHIỀU: Lý thuyết Giải phẫu - Phòng D112
   {
     id: 'mon-chieu-ltgp',
@@ -266,6 +284,27 @@ export const SCHEDULE_ITEMS: ScheduleItem[] = [
     totalWeeks: null,
     durationText: 'Bắt đầu từ 30/11/2026',
     colorTheme: 'purple'
+  },
+  // THỨ TƯ - CHIỀU: Tiếng Anh chuyên ngành (Học bù ngày 09/12/2026)
+  {
+    id: 'wed-chieu-tacn-bu',
+    dayOfWeek: 4,
+    session: 'CHIỀU',
+    subject: 'Tiếng Anh chuyên ngành (Học bù)',
+    shortCode: 'TACN (Bù)',
+    room: 'Theo thông báo',
+    groups: ['nhom5', 'nhom6'],
+    groupBadge: 'Cả lớp (27 SV)',
+    rosterKey: 'all',
+    periods: '13:00 – 17:05 · Học bù 1 buổi · 09/12/2026',
+    startDate: '2026-12-09',
+    endDate: '2026-12-09',
+    totalWeeks: 1,
+    durationText: 'Chỉ ngày 09/12/2026',
+    colorTheme: 'indigo',
+    timeRange: '13:00 – 17:05',
+    icsStart: '130000',
+    icsEnd: '170500'
   },
   // THỨ NĂM - SÁNG: Nhóm 5 học Thực hành Giải phẫu (C402), Nhóm 6 học Thực hành Hóa Hữu cơ (C606)
   {
@@ -360,6 +399,24 @@ export const SCHEDULE_ITEMS: ScheduleItem[] = [
     endDate: '2026-12-04',
     totalWeeks: 1,
     durationText: 'Chỉ ngày 04/12/2026',
+    colorTheme: 'indigo'
+  },
+  // THỨ SÁU - SÁNG: Tiếng Anh chuyên ngành (Học bù · Kiểm tra nghe ngày 11/12/2026)
+  {
+    id: 'fri-sang-tacn-bu-1112',
+    dayOfWeek: 6,
+    session: 'SÁNG',
+    subject: 'Tiếng Anh chuyên ngành (Học bù · Kiểm tra nghe)',
+    shortCode: 'TACN (KT Nghe)',
+    room: 'Theo thông báo',
+    groups: ['nhom5', 'nhom6'],
+    groupBadge: 'Cả lớp (27 SV)',
+    rosterKey: 'all',
+    periods: 'Học bù · Kiểm tra nghe · 11/12/2026',
+    startDate: '2026-12-11',
+    endDate: '2026-12-11',
+    totalWeeks: 1,
+    durationText: 'Chỉ ngày 11/12/2026',
     colorTheme: 'indigo'
   },
   // THỨ BẢY - SÁNG: TIN 1 (TINT) - Phòng D314
@@ -503,12 +560,14 @@ export function evaluateItemStatusOnDate(item: ScheduleItem, targetDateStr: stri
   const endDate = parseDateLocal(item.endDate);
   const isSingleDay = item.startDate === item.endDate;
 
+  const isListeningTest = item.subject.includes('Kiểm tra nghe');
+
   if (targetDate < startDate) {
     return {
       status: 'upcoming',
       active: false,
       label: isSingleDay
-        ? `Học bù ngày ${formatDDMM(startDate)}`
+        ? `${isListeningTest ? 'Học bù · KT nghe' : 'Học bù'} ngày ${formatDDMM(startDate)}`
         : `Chưa bắt đầu · Học từ ${formatDDMM(startDate)}`,
       textClass: 'text-amber-700 dark:text-amber-400'
     };
@@ -528,8 +587,12 @@ export function evaluateItemStatusOnDate(item: ScheduleItem, targetDateStr: stri
     return {
       status: 'active',
       active: true,
-      label: `Học bù · ${formatDDMM(startDate)}/2026`,
-      textClass: 'text-emerald-700 dark:text-emerald-400'
+      label: isListeningTest
+        ? `Học bù · Kiểm tra nghe · ${formatDDMM(startDate)}/2026`
+        : `Học bù · ${formatDDMM(startDate)}/2026`,
+      textClass: isListeningTest
+        ? 'text-rose-700 dark:text-rose-400'
+        : 'text-emerald-700 dark:text-emerald-400'
     };
   }
 

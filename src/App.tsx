@@ -210,9 +210,12 @@ export default function App() {
 
   const [weekFilter, setWeekFilter] = useState<string>(() => {
     const todayISO = formatDateISO(getVietnamToday());
-    // Chủ Nhật cuối Tuần 7 (29/11/2026): mở sẵn Tuần 8 (30/11 - 06/12) để SV xem ngay lịch bắt đầu TH Hóa Hữu cơ
+    // Chủ Nhật cuối Tuần 7 (29/11/2026) & cuối Tuần 8 (06/12/2026): mở sẵn tuần kế tiếp để SV xem ngay lịch tuần mới
     if (todayISO === '2026-11-29') {
       return '8';
+    }
+    if (todayISO === '2026-12-06') {
+      return '9';
     }
     const matched = WEEKS_DATA.find((w) => w.id !== 'all' && todayISO >= w.start && todayISO <= w.end);
     return matched ? matched.id : 'all';
@@ -606,7 +609,7 @@ export default function App() {
     const headerHeight = 270;
     const rowHeight = 115;
     const tableHeaderHeight = 70;
-    const footerHeight = 276;
+    const footerHeight = 306;
     const height = headerHeight + tableHeaderHeight + items.length * rowHeight + footerHeight;
 
     canvas.width = width;
@@ -779,7 +782,13 @@ export default function App() {
       ctx.fillStyle = '#64748b';
       ctx.font = '500 16px system-ui, -apple-system, sans-serif';
       ctx.fillText(
-        isSingleDay ? '(Học bù 1 buổi)' : item.totalWeeks ? `(${item.totalWeeks} tuần)` : '(Theo lịch kỳ)',
+        isSingleDay
+          ? item.subject.includes('Kiểm tra nghe')
+            ? '(Học bù · KT nghe)'
+            : '(Học bù 1 buổi)'
+          : item.totalWeeks
+          ? `(${item.totalWeeks} tuần)`
+          : '(Theo lịch kỳ)',
         (colX[4] + colX[5]) / 2,
         currentY + 77
       );
@@ -796,7 +805,7 @@ export default function App() {
     const footerY = currentY + 22;
     ctx.fillStyle = '#f8fafc';
     ctx.beginPath();
-    ctx.roundRect(colX[0], footerY, colX[5] - colX[0], 203, 12);
+    ctx.roundRect(colX[0], footerY, colX[5] - colX[0], 232, 12);
     ctx.fill();
     ctx.strokeStyle = '#cbd5e1';
     ctx.lineWidth = 1.5;
@@ -809,14 +818,15 @@ export default function App() {
 
     ctx.fillStyle = '#334155';
     ctx.font = '500 17px system-ui, -apple-system, sans-serif';
-    ctx.fillText('• TH Hóa Hữu cơ (P. C606): Nhóm 5 học Chiều Thứ 4 | Nhóm 6 học Sáng Thứ 5 (bắt đầu từ 30/11/2026).', colX[0] + 25, footerY + 68);
+    ctx.fillText('• TH Hóa Hữu cơ (P. C606): Nhóm 5 học Chiều T4 | Nhóm 6 học Sáng T5 · Bù TH Hóa N6: Sáng T2 (07/12).', colX[0] + 25, footerY + 68);
     ctx.fillText('• TH Giải phẫu (P. C402): Nhóm 6 thi chạy trạm Sáng Thứ 4 (07:30–11:05) | Nhóm 5 học Sáng Thứ 5.', colX[0] + 25, footerY + 96);
     ctx.fillText('• Khởi nghiệp Tin 1 (P. D503 · Tối Thứ 5) & Khởi nghiệp Tin 2 (P. D505 · Tối Thứ 7) từ 17:30.', colX[0] + 25, footerY + 124);
-    ctx.fillText('• Tiếng Anh chuyên ngành (Học bù): 1 buổi duy nhất Sáng Thứ 6 ngày 04/12/2026 (07:30–11:05).', colX[0] + 25, footerY + 152);
+    ctx.fillText('• Tiếng Anh chuyên ngành (Học bù): Chiều T4 (09/12, 13:00–17:05) & Sáng T6 (11/12 · Kiểm tra nghe).', colX[0] + 25, footerY + 152);
+    ctx.fillText('• Buổi học bù TACN Tuần 8: Sáng Thứ 6 ngày 04/12/2026 (07:30–11:05).', colX[0] + 25, footerY + 180);
 
     ctx.fillStyle = '#b45309';
     ctx.font = 'bold 17px system-ui, -apple-system, sans-serif';
-    ctx.fillText('• Lý thuyết: LT GP (D112), TNRHM (D202 - Sáng CN), Tiếng Anh 1 (C222, đến 17:05), Tin 1 (D314), LT Hóa (C208).', colX[0] + 25, footerY + 180);
+    ctx.fillText('• Lý thuyết: LT GP (D112), TNRHM (D202 - Sáng CN), Tiếng Anh 1 (C222, đến 17:05), Tin 1 (D314), LT Hóa (C208).', colX[0] + 25, footerY + 208);
 
     // Save as PNG
     const link = document.createElement('a');
@@ -1885,9 +1895,9 @@ export default function App() {
                 <div className="font-black text-blue-950 uppercase mb-0.5">
                   📍 ĐỊA ĐIỂM &amp; PHÒNG HỌC
                 </div>
-                <div>&bull; <strong>TH Hóa Hữu cơ (C606):</strong> N5: Chiều T4 | N6: Sáng T5 (từ 30/11)</div>
+                <div>&bull; <strong>TH Hóa Hữu cơ (C606):</strong> N5: Chiều T4 | N6: Sáng T5 · <strong>Bù N6:</strong> Sáng T2 (07/12)</div>
                 <div>&bull; <strong>TH Giải phẫu (C402):</strong> N6: Thi chạy trạm Sáng T4 | N5: Sáng T5</div>
-                <div>&bull; <strong>KN Tin 1:</strong> Tối T5 (D503) · <strong>KN Tin 2:</strong> Tối T7 (D505) · <strong>Bù TACN:</strong> Sáng T6 (04/12)</div>
+                <div>&bull; <strong>KN Tin 1:</strong> Tối T5 (D503) · <strong>KN Tin 2:</strong> Tối T7 (D505) · <strong>Bù TACN:</strong> Chiều T4 (09/12) &amp; Sáng T6 (11/12 · KT nghe)</div>
                 <div>&bull; <strong>LT:</strong> GP (D112), Hóa (C208), TNRHM (D202), HAT (C222), TINT (D314)</div>
               </div>
 
@@ -2063,7 +2073,7 @@ export default function App() {
                   </button>
                 </p>
                 <p className="text-[11px] font-semibold text-amber-800 dark:text-amber-300">
-                  📌 Nhóm 5 học Chiều Thứ 4 (13:00 – 16:35) | Nhóm 6 học Sáng Thứ 5 (07:30 – 11:05)
+                  📌 Nhóm 5 học Chiều Thứ 4 (13:00 – 16:35) | Nhóm 6 học Sáng Thứ 5 (07:30 – 11:05) · <strong>Học bù Nhóm 6:</strong> Sáng Thứ 2 ngày 07/12/2026 (P. C606)
                 </p>
               </div>
 
@@ -2083,11 +2093,14 @@ export default function App() {
                 <div className="flex items-center justify-between font-extrabold text-indigo-950 dark:text-indigo-200">
                   <span>Tiếng Anh chuyên ngành (Học bù)</span>
                   <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-indigo-600 text-white">
-                    04/12/2026
+                    09/12 · 11/12
                   </span>
                 </div>
                 <p className="text-slate-700 dark:text-slate-300">
-                  • <strong>Cả lớp (27 SV)</strong> · Học bù <strong>1 buổi duy nhất</strong> vào <strong>Sáng Thứ Sáu ngày 04/12/2026</strong> (07:30 – 11:05).
+                  • <strong>Cả lớp (27 SV)</strong> · Tuần 9 học bù <strong>Chiều Thứ Tư (09/12/2026 · 13:00–17:05)</strong> &amp; <strong>Sáng Thứ Sáu (11/12/2026 · 07:30–11:05)</strong>.
+                </p>
+                <p className="text-[11px] font-semibold text-rose-700 dark:text-rose-300">
+                  📌 Lưu ý: Buổi <strong>Sáng Thứ Sáu (11/12/2026)</strong> sẽ có <strong>Kiểm tra nghe</strong>. (Buổi bù trước: Sáng T6 04/12).
                 </p>
               </div>
             </div>
@@ -2781,7 +2794,9 @@ export default function App() {
                               </div>
                               <div className="text-[10px] text-slate-400">
                                 {item.startDate === item.endDate
-                                  ? '(Học bù 1 buổi)'
+                                  ? item.subject.includes('Kiểm tra nghe')
+                                    ? '(Học bù · KT nghe)'
+                                    : '(Học bù 1 buổi)'
                                   : item.totalWeeks
                                   ? `(${item.totalWeeks} tuần thực học)`
                                   : '(Theo lịch kỳ)'}
@@ -2807,7 +2822,7 @@ export default function App() {
                   • <strong>Giờ học Thực hành:</strong> Sáng <strong>07:30 – 11:05</strong> | Chiều <strong>13:00 – 16:35</strong>.
                 </div>
                 <div className="text-[11px] leading-relaxed">
-                  • <strong>Thực hành Hóa Hữu cơ (P. C606):</strong> <strong className="text-rose-700 dark:text-amber-300">Nhóm 5 học Chiều Thứ 4 (13:00 – 16:35) | Nhóm 6 học Sáng Thứ 5 (07:30 – 11:05)</strong> (bắt đầu từ 30/11/2026).
+                  • <strong>Thực hành Hóa Hữu cơ (P. C606):</strong> <strong className="text-rose-700 dark:text-amber-300">Nhóm 5 học Chiều Thứ 4 (13:00 – 16:35) | Nhóm 6 học Sáng Thứ 5 (07:30 – 11:05)</strong> · <strong>Học bù TH Hóa Nhóm 6:</strong> Sáng Thứ 2 ngày 07/12/2026 (07:30 – 11:05 · P. C606).
                 </div>
                 <div className="text-[11px] leading-relaxed">
                   • <strong>Thực hành Giải phẫu (P. C402):</strong> <strong className="text-rose-700 dark:text-amber-300">Nhóm 6 thi chạy trạm Sáng Thứ 4 (07:30 – 11:05) thay vì Chiều Thứ 4 | Nhóm 5 học Sáng Thứ 5 (07:30 – 11:05)</strong>.
@@ -2816,7 +2831,7 @@ export default function App() {
                   • <strong>Khởi nghiệp Tin 1 &amp; 2:</strong> <strong className="text-teal-800 dark:text-teal-300">KN Tin 1 — Tối Thứ 5 (P. D503) | KN Tin 2 — Tối Thứ 7 (P. D505)</strong>, bắt đầu từ 17:30 (chưa rõ giờ kết thúc).
                 </div>
                 <div className="text-[11px] leading-relaxed">
-                  • <strong>Tiếng Anh chuyên ngành (Học bù):</strong> <strong className="text-indigo-800 dark:text-indigo-300">1 buổi duy nhất vào Sáng Thứ 6 ngày 04/12/2026 (07:30 – 11:05)</strong>.
+                  • <strong>Tiếng Anh chuyên ngành (Học bù):</strong> <strong className="text-indigo-800 dark:text-indigo-300">Chiều Thứ 4 (09/12/2026 · 13:00–17:05) &amp; Sáng Thứ 6 (11/12/2026 · 07:30–11:05 — Kiểm tra nghe)</strong> (buổi bù trước: Sáng T6 04/12).
                 </div>
                 <div className="text-[11px] leading-relaxed">
                   • <strong>Danh mục phòng lý thuyết:</strong> LT Giải phẫu (P. D112), Thuật ngữ A-V RHM (P. D202 - Sáng CN), Tiếng Anh 1 HAT (P. C222), Tin học 1 TINT (P. D314), LT Hóa học (P. C208).
