@@ -98,7 +98,7 @@ export const WEEKS_DATA: WeekData[] = [
     name: 'Lịch tổng quát toàn kỳ (12/10 – 19/12/2026)',
     shortTitle: 'Toàn học kỳ I',
     rangeText: '12/10 – 19/12/2026',
-    noteSummary: 'Hiển thị toàn bộ học phần Học kỳ I (N5: TH Hóa HC Chiều T4, TH GP Sáng T5 · N6: TH GP thi chạy trạm Sáng T4, TH Hóa HC Sáng T5, bù TH Hóa Sáng T2 07/12 · KN Tin 1: Tối T5 P. D503 & Tin 2: Tối T7 P. D505 từ 17:30 · Bù TA chuyên ngành: Chiều T4 09/12 & Sáng T6 11/12 kiểm tra nghe). Nhấn vào tên nhóm để xem danh sách SV.',
+    noteSummary: 'Hiển thị toàn bộ học phần hiện hành Học kỳ I (TH Hóa Hữu cơ P. C608: N5 Chiều T4, N6 Sáng T5 & bù Sáng T2 07/12 · KN Tin 1: Tối T5 P. D503 & Tin 2: Tối T7 P. D505 từ 17:30 · Bù TA chuyên ngành: Chiều T4 09/12 & Sáng T6 11/12 kiểm tra nghe). Nhấn vào tên nhóm để xem danh sách SV.',
     start: '2026-10-12',
     end: '2026-12-20'
   },
@@ -167,60 +167,60 @@ export const WEEKS_DATA: WeekData[] = [
   },
   {
     id: '8',
-    name: 'Tuần 8 (30/11 – 06/12/2026) · TH Hóa HC, Thi chạy trạm GP, KN Tin 1–2 & Học bù TACN (04/12)',
+    name: 'Tuần 8 (30/11 – 06/12/2026) · TH Hóa HC (C608), KN Tin 1–2 & Học bù TACN (04/12)',
     shortTitle: 'Tuần 8',
     rangeText: '30/11 – 06/12/2026',
-    noteSummary: 'Tuần 8: TH Giải phẫu thi chạy trạm Sáng Thứ 4 (N6) & Sáng Thứ 5 (N5); TH Hóa Hữu cơ (P. C606) N5 Chiều T4, N6 Sáng T5; Khởi nghiệp Tin 1 Tối Thứ 5 (P. D503) & Khởi nghiệp Tin 2 Tối Thứ 7 (P. D505) từ 17:30; Học bù Tiếng Anh chuyên ngành Sáng Thứ 6 ngày 04/12/2026 (07:30 – 11:05).',
+    noteSummary: 'Tuần 8: TH Hóa Hữu cơ (P. C608) N5 Chiều T4, N6 Sáng T5; Khởi nghiệp Tin 1 Tối Thứ 5 (P. D503) & Khởi nghiệp Tin 2 Tối Thứ 7 (P. D505) từ 17:30; Học bù Tiếng Anh chuyên ngành Sáng Thứ 6 ngày 04/12/2026 (07:30 – 11:05).',
     start: '2026-11-30',
     end: '2026-12-06'
   },
   {
     id: '9',
-    name: 'Tuần 9 (07/12 – 13/12/2026) · Bù TH Hóa (N6 T2) & Bù TACN (T4, T6 KT Nghe)',
+    name: 'Tuần 9 (07/12 – 13/12/2026) · Bù TH Hóa (N6 T2 · C608) & Bù TACN (T4, T6 KT Nghe)',
     shortTitle: 'Tuần 9',
     rangeText: '07/12 – 13/12/2026',
-    noteSummary: 'Tuần 9: Nhóm 6 học bù Thực hành Hóa học Sáng Thứ 2 (07/12 · P. C606); Cả lớp học bù Tiếng Anh chuyên ngành Chiều Thứ 4 (09/12 · 13:00–17:05) & Sáng Thứ 6 (11/12 · Kiểm tra nghe); TH Hóa Hữu cơ (P. C606) N5 Chiều T4, N6 Sáng T5; Khởi nghiệp Tin 1 Tối T5 (P. D503) & Tin 2 Tối T7 (P. D505) từ 17:30.',
+    noteSummary: 'Tuần 9: Nhóm 6 học bù Thực hành Hóa học Sáng Thứ 2 (07/12 · P. C608); Cả lớp học bù Tiếng Anh chuyên ngành Chiều Thứ 4 (09/12 · 13:00–17:05) & Sáng Thứ 6 (11/12 · Kiểm tra nghe); TH Hóa Hữu cơ (P. C608) N5 Chiều T4, N6 Sáng T5; Khởi nghiệp Tin 1 Tối T5 (P. D503) & Tin 2 Tối T7 (P. D505) từ 17:30.',
     start: '2026-12-07',
     end: '2026-12-13'
   },
   {
     id: '10',
-    name: 'Tuần 10 (14/12 – 20/12/2026) · TH Hóa Hữu cơ (C606) & Khởi nghiệp Tin 1–2',
+    name: 'Tuần 10 (14/12 – 20/12/2026) · TH Hóa Hữu cơ (C608) & Khởi nghiệp Tin 1–2',
     shortTitle: 'Tuần 10',
     rangeText: '14/12 – 20/12/2026',
-    noteSummary: 'Tuần 10 học Thực hành Hóa Hữu cơ (P. C606), Khởi nghiệp Tin 1 (Tối T5 · P. D503) & Khởi nghiệp Tin 2 (Tối T7 · P. D505) từ 17:30 và hoàn thành các môn lý thuyết còn lại.',
+    noteSummary: 'Tuần 10 học Thực hành Hóa Hữu cơ (P. C608), Khởi nghiệp Tin 1 (Tối T5 · P. D503) & Khởi nghiệp Tin 2 (Tối T7 · P. D505) từ 17:30 và hoàn thành các môn lý thuyết còn lại.',
     start: '2026-12-14',
     end: '2026-12-20'
   },
   {
     id: '11',
-    name: 'Tuần 11 (21/12 – 27/12/2026) · Học TH Hóa Hữu cơ (P. C606)',
+    name: 'Tuần 11 (21/12 – 27/12/2026) · Học TH Hóa Hữu cơ (P. C608)',
     shortTitle: 'Tuần 11',
     rangeText: '21/12 – 27/12/2026',
-    noteSummary: 'Tuần 11 học Thực hành Hóa Hữu cơ (P. C606) cho cả Nhóm 5 (Chiều T4) và Nhóm 6 (Sáng T5).',
+    noteSummary: 'Tuần 11 học Thực hành Hóa Hữu cơ (P. C608) cho cả Nhóm 5 (Chiều T4) và Nhóm 6 (Sáng T5).',
     start: '2026-12-21',
     end: '2026-12-27'
   },
   {
     id: '12',
-    name: 'Tuần 12 (28/12/2026 – 03/01/2027) · Tuần cuối TH Hóa Hữu cơ (P. C606)',
+    name: 'Tuần 12 (28/12/2026 – 03/01/2027) · Tuần cuối TH Hóa Hữu cơ (P. C608)',
     shortTitle: 'Tuần 12',
     rangeText: '28/12 – 03/01/2027',
-    noteSummary: 'Tuần 12 hoàn thành Thực hành Hóa Hữu cơ (P. C606) cho cả Nhóm 5 và Nhóm 6.',
+    noteSummary: 'Tuần 12 hoàn thành Thực hành Hóa Hữu cơ (P. C608) cho cả Nhóm 5 và Nhóm 6.',
     start: '2026-12-28',
     end: '2027-01-03'
   }
 ];
 
 export const SCHEDULE_ITEMS: ScheduleItem[] = [
-  // THỨ HAI - SÁNG: Nhóm 6 học bù Thực hành Hóa học (07/12/2026) - Phòng C606
+  // THỨ HAI - SÁNG: Nhóm 6 học bù Thực hành Hóa học (07/12/2026) - Phòng C608
   {
     id: 'mon-sang-thhh-n6-bu',
     dayOfWeek: 2,
     session: 'SÁNG',
     subject: 'Thực hành Hóa học (Học bù)',
     shortCode: 'TH Hóa (Bù)',
-    room: 'Phòng C606',
+    room: 'Phòng C608',
     groups: ['nhom6'],
     groupBadge: 'Nhóm 6 (13 SV)',
     rosterKey: 'nhom6',
@@ -231,50 +231,14 @@ export const SCHEDULE_ITEMS: ScheduleItem[] = [
     durationText: 'Chỉ ngày 07/12/2026',
     colorTheme: 'purple'
   },
-  // THỨ HAI - CHIỀU: Lý thuyết Giải phẫu - Phòng D112
-  {
-    id: 'mon-chieu-ltgp',
-    dayOfWeek: 2,
-    session: 'CHIỀU',
-    subject: 'Lý thuyết Giải phẫu',
-    shortCode: 'LT Giải phẫu',
-    room: 'Phòng D112',
-    groups: ['nhom5', 'nhom6'],
-    groupBadge: 'Chung N5–N8',
-    rosterKey: null,
-    periods: '4 tiết/buổi',
-    startDate: '2026-10-12',
-    endDate: '2026-12-05',
-    totalWeeks: 8,
-    durationText: '8 tuần (12/10 – 05/12/2026)',
-    colorTheme: 'blue'
-  },
-  // THỨ TƯ - SÁNG: Nhóm 6 thi chạy trạm Thực hành Giải phẫu (đổi từ Chiều Thứ 4 sang Sáng Thứ 4)
-  {
-    id: 'wed-sang-thgp-n6',
-    dayOfWeek: 4,
-    session: 'SÁNG',
-    subject: 'Thực hành Giải phẫu (Thi chạy trạm)',
-    shortCode: 'TH GP',
-    room: 'Phòng C402',
-    groups: ['nhom6'],
-    groupBadge: 'Nhóm 6 (13 SV)',
-    rosterKey: 'nhom6',
-    periods: '5 tiết/buổi · Thi chạy trạm',
-    startDate: '2026-10-26',
-    endDate: '2026-12-05',
-    totalWeeks: 6,
-    durationText: '6 tuần (26/10 – 05/12/2026)',
-    colorTheme: 'amber'
-  },
-  // THỨ TƯ - CHIỀU: Nhóm 5 học Thực hành Hóa Hữu cơ (C606)
+  // THỨ TƯ - CHIỀU: Nhóm 5 học Thực hành Hóa Hữu cơ (C608)
   {
     id: 'wed-chieu-thhh-n5',
     dayOfWeek: 4,
     session: 'CHIỀU',
     subject: 'Thực hành Hóa Hữu cơ',
     shortCode: 'TH Hóa HC',
-    room: 'Phòng C606',
+    room: 'Phòng C608',
     groups: ['nhom5'],
     groupBadge: 'Nhóm 5 (14 SV)',
     rosterKey: 'nhom5',
@@ -306,31 +270,14 @@ export const SCHEDULE_ITEMS: ScheduleItem[] = [
     icsStart: '130000',
     icsEnd: '170500'
   },
-  // THỨ NĂM - SÁNG: Nhóm 5 học Thực hành Giải phẫu (C402), Nhóm 6 học Thực hành Hóa Hữu cơ (C606)
-  {
-    id: 'thu-sang-thgp-n5',
-    dayOfWeek: 5,
-    session: 'SÁNG',
-    subject: 'Thực hành Giải phẫu',
-    shortCode: 'TH GP',
-    room: 'Phòng C402',
-    groups: ['nhom5'],
-    groupBadge: 'Nhóm 5 (14 SV)',
-    rosterKey: 'nhom5',
-    periods: '5 tiết/buổi',
-    startDate: '2026-10-26',
-    endDate: '2026-12-05',
-    totalWeeks: 6,
-    durationText: '6 tuần (26/10 – 05/12/2026)',
-    colorTheme: 'amber'
-  },
+  // THỨ NĂM - SÁNG: Nhóm 6 học Thực hành Hóa Hữu cơ (C608)
   {
     id: 'thu-sang-thhh-n6',
     dayOfWeek: 5,
     session: 'SÁNG',
     subject: 'Thực hành Hóa Hữu cơ',
     shortCode: 'TH Hóa HC',
-    room: 'Phòng C606',
+    room: 'Phòng C608',
     groups: ['nhom6'],
     groupBadge: 'Nhóm 6 (13 SV)',
     rosterKey: 'nhom6',
