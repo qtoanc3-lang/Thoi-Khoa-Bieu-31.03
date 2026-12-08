@@ -609,7 +609,7 @@ export default function App() {
     const headerHeight = 270;
     const rowHeight = 115;
     const tableHeaderHeight = 70;
-    const footerHeight = 278;
+    const footerHeight = 250;
     const height = headerHeight + tableHeaderHeight + items.length * rowHeight + footerHeight;
 
     canvas.width = width;
@@ -805,7 +805,7 @@ export default function App() {
     const footerY = currentY + 22;
     ctx.fillStyle = '#f8fafc';
     ctx.beginPath();
-    ctx.roundRect(colX[0], footerY, colX[5] - colX[0], 204, 12);
+    ctx.roundRect(colX[0], footerY, colX[5] - colX[0], 176, 12);
     ctx.fill();
     ctx.strokeStyle = '#cbd5e1';
     ctx.lineWidth = 1.5;
@@ -820,12 +820,11 @@ export default function App() {
     ctx.font = '500 17px system-ui, -apple-system, sans-serif';
     ctx.fillText('• TH Hóa Hữu cơ (P. C608): Nhóm 5 học Chiều T4 | Nhóm 6 học Sáng T5 · Bù TH Hóa N6: Sáng T2 (07/12).', colX[0] + 25, footerY + 68);
     ctx.fillText('• Khởi nghiệp Tin 1 (P. D503 · Tối Thứ 5) & Khởi nghiệp Tin 2 (P. D505 · Tối Thứ 7) từ 17:30.', colX[0] + 25, footerY + 96);
-    ctx.fillText('• Tiếng Anh chuyên ngành (Học bù): Chiều T4 (09/12, 13:00–17:05) & Sáng T6 (11/12 · Kiểm tra nghe).', colX[0] + 25, footerY + 124);
-    ctx.fillText('• Buổi học bù TACN Tuần 8: Sáng Thứ 6 ngày 04/12/2026 (07:30–11:05).', colX[0] + 25, footerY + 152);
+    ctx.fillText('• Tiếng Anh chuyên ngành (Học bù): Sáng Thứ 6 ngày 11/12/2026 (07:30–11:05 · Kiểm tra nghe).', colX[0] + 25, footerY + 124);
 
     ctx.fillStyle = '#b45309';
     ctx.font = 'bold 17px system-ui, -apple-system, sans-serif';
-    ctx.fillText('• Lý thuyết: TNRHM (D202 - Sáng CN), Tiếng Anh 1 (C222, đến 17:05), Tin 1 (D314), LT Hóa (C208).', colX[0] + 25, footerY + 180);
+    ctx.fillText('• Lý thuyết: TNRHM (D202 - Sáng CN), Tiếng Anh 1 (C222, đến 17:05), Tin 1 (D314), LT Hóa (C208).', colX[0] + 25, footerY + 152);
 
     // Save as PNG
     const link = document.createElement('a');
@@ -1895,7 +1894,7 @@ export default function App() {
                   📍 ĐỊA ĐIỂM &amp; PHÒNG HỌC
                 </div>
                 <div>&bull; <strong>TH Hóa Hữu cơ (C608):</strong> N5: Chiều T4 | N6: Sáng T5 · <strong>Bù N6:</strong> Sáng T2 (07/12)</div>
-                <div>&bull; <strong>KN Tin 1:</strong> Tối T5 (D503) · <strong>KN Tin 2:</strong> Tối T7 (D505) · <strong>Bù TACN:</strong> Chiều T4 (09/12) &amp; Sáng T6 (11/12 · KT nghe)</div>
+                <div>&bull; <strong>KN Tin 1:</strong> Tối T5 (D503) · <strong>KN Tin 2:</strong> Tối T7 (D505) · <strong>Bù TACN:</strong> Sáng T6 (11/12 · KT nghe)</div>
                 <div>&bull; <strong>LT:</strong> Hóa (C208), TNRHM (D202), HAT (C222), TINT (D314)</div>
               </div>
 
@@ -2049,14 +2048,14 @@ export default function App() {
                 <div className="flex items-center justify-between font-extrabold text-indigo-950 dark:text-indigo-200">
                   <span>Tiếng Anh chuyên ngành (Học bù)</span>
                   <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-indigo-600 text-white">
-                    09/12 · 11/12
+                    11/12/2026
                   </span>
                 </div>
                 <p className="text-slate-700 dark:text-slate-300">
-                  • <strong>Cả lớp (27 SV)</strong> · Tuần 9 học bù <strong>Chiều Thứ Tư (09/12/2026 · 13:00–17:05)</strong> &amp; <strong>Sáng Thứ Sáu (11/12/2026 · 07:30–11:05)</strong>.
+                  • <strong>Cả lớp (27 SV)</strong> · Học bù vào <strong>Sáng Thứ Sáu ngày 11/12/2026</strong> (07:30 – 11:05).
                 </p>
                 <p className="text-[11px] font-semibold text-rose-700 dark:text-rose-300">
-                  📌 Lưu ý: Buổi <strong>Sáng Thứ Sáu (11/12/2026)</strong> sẽ có <strong>Kiểm tra nghe</strong>. (Buổi bù trước: Sáng T6 04/12).
+                  📌 Lưu ý: Buổi <strong>Sáng Thứ Sáu (11/12/2026)</strong> sẽ có <strong>Kiểm tra nghe</strong> (buổi học bù Chiều Thứ Tư đã hủy).
                 </p>
               </div>
             </div>
@@ -2784,7 +2783,7 @@ export default function App() {
                   • <strong>Khởi nghiệp Tin 1 &amp; 2:</strong> <strong className="text-teal-800 dark:text-teal-300">KN Tin 1 — Tối Thứ 5 (P. D503) | KN Tin 2 — Tối Thứ 7 (P. D505)</strong>, bắt đầu từ 17:30 (chưa rõ giờ kết thúc).
                 </div>
                 <div className="text-[11px] leading-relaxed">
-                  • <strong>Tiếng Anh chuyên ngành (Học bù):</strong> <strong className="text-indigo-800 dark:text-indigo-300">Chiều Thứ 4 (09/12/2026 · 13:00–17:05) &amp; Sáng Thứ 6 (11/12/2026 · 07:30–11:05 — Kiểm tra nghe)</strong> (buổi bù trước: Sáng T6 04/12).
+                  • <strong>Tiếng Anh chuyên ngành (Học bù):</strong> <strong className="text-indigo-800 dark:text-indigo-300">Sáng Thứ 6 ngày 11/12/2026 (07:30–11:05 — Kiểm tra nghe)</strong>.
                 </div>
                 <div className="text-[11px] leading-relaxed">
                   • <strong>Danh mục phòng lý thuyết:</strong> Thuật ngữ A-V RHM (P. D202 - Sáng CN), Tiếng Anh 1 HAT (P. C222), Tin học 1 TINT (P. D314), LT Hóa học (P. C208).
