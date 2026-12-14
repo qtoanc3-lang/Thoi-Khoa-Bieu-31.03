@@ -1,5 +1,5 @@
 export type GroupFilter = 'all' | 'nhom5' | 'nhom6';
-export type SessionType = 'SÁNG' | 'CHIỀU' | 'TỐI';
+export type SessionType = 'SÁNG' | 'CHIỀU' | 'TỐI' | 'CHỜ TB';
 export type ColorTheme = 'blue' | 'amber' | 'purple' | 'emerald' | 'indigo' | 'rose' | 'cyan' | 'teal';
 
 export interface Student {
@@ -98,7 +98,7 @@ export const WEEKS_DATA: WeekData[] = [
     name: 'Lịch tổng quát toàn kỳ (12/10 – 19/12/2026)',
     shortTitle: 'Toàn học kỳ I',
     rangeText: '12/10 – 19/12/2026',
-    noteSummary: 'Hiển thị toàn bộ học phần hiện hành Học kỳ I (TH Hóa Hữu cơ P. C608: N5 Chiều T4, N6 Sáng T5 & bù Sáng T2 07/12 · KN Tin 1: Tối T5 P. D503 & Tin 2: Tối T7 P. D505 từ 17:30 · Bù TA chuyên ngành: Sáng T6 11/12 kiểm tra nghe). Nhấn vào tên nhóm để xem danh sách SV.',
+    noteSummary: 'Tất cả các môn học phần khác đã hoàn thành. Hiện chỉ còn: Thuật ngữ A-V RHM vào Thứ 4 (buổi sẽ được thông báo sau), Thực hành Hóa học Hữu cơ vào Sáng Thứ 5 (P. C608) và Thi học kỳ môn Giải phẫu vào Chiều Thứ 6 (18/12 · chia ca, thí sinh tự theo dõi).',
     start: '2026-10-12',
     end: '2026-12-20'
   },
@@ -185,19 +185,19 @@ export const WEEKS_DATA: WeekData[] = [
   },
   {
     id: '10',
-    name: 'Tuần 10 (14/12 – 20/12/2026) · TH Hóa Hữu cơ (C608) & Khởi nghiệp Tin 1–2',
+    name: 'Tuần 10 (14/12 – 20/12/2026) · Thuật ngữ (T4), TH Hóa HC (Sáng T5) & Thi HK Giải phẫu (Chiều T6)',
     shortTitle: 'Tuần 10',
     rangeText: '14/12 – 20/12/2026',
-    noteSummary: 'Tuần 10 học Thực hành Hóa Hữu cơ (P. C608), Khởi nghiệp Tin 1 (Tối T5 · P. D503) & Khởi nghiệp Tin 2 (Tối T7 · P. D505) từ 17:30 và hoàn thành các môn lý thuyết còn lại.',
+    noteSummary: 'Tất cả các môn khác đã hoàn thành. Tuần 10 chỉ còn: Thuật ngữ A-V RHM (Thứ 4 16/12 · buổi sẽ thông báo sau), Thực hành Hóa học Hữu cơ (Sáng Thứ 5 17/12 · P. C608) và Thi học kỳ môn Giải phẫu (Chiều Thứ 6 18/12 · chia ca, thí sinh tự theo dõi).',
     start: '2026-12-14',
     end: '2026-12-20'
   },
   {
     id: '11',
-    name: 'Tuần 11 (21/12 – 27/12/2026) · Học TH Hóa Hữu cơ (P. C608)',
+    name: 'Tuần 11 (21/12 – 27/12/2026) · TH Hóa Hữu cơ (Sáng T5 · P. C608)',
     shortTitle: 'Tuần 11',
     rangeText: '21/12 – 27/12/2026',
-    noteSummary: 'Tuần 11 học Thực hành Hóa Hữu cơ (P. C608) cho cả Nhóm 5 (Chiều T4) và Nhóm 6 (Sáng T5).',
+    noteSummary: 'Tuần 11: Tiếp tục Thực hành Hóa học Hữu cơ vào Sáng Thứ 5 (P. C608) nếu còn buổi theo lịch bộ môn.',
     start: '2026-12-21',
     end: '2026-12-27'
   },
@@ -206,201 +206,72 @@ export const WEEKS_DATA: WeekData[] = [
     name: 'Tuần 12 (28/12/2026 – 03/01/2027) · Tuần cuối TH Hóa Hữu cơ (P. C608)',
     shortTitle: 'Tuần 12',
     rangeText: '28/12 – 03/01/2027',
-    noteSummary: 'Tuần 12 hoàn thành Thực hành Hóa Hữu cơ (P. C608) cho cả Nhóm 5 và Nhóm 6.',
+    noteSummary: 'Tuần 12 hoàn thành Thực hành Hóa học Hữu cơ vào Sáng Thứ 5 (P. C608).',
     start: '2026-12-28',
     end: '2027-01-03'
   }
 ];
 
 export const SCHEDULE_ITEMS: ScheduleItem[] = [
-  // THỨ HAI - SÁNG: Nhóm 6 học bù Thực hành Hóa học (07/12/2026) - Phòng C608
+  // THỨ TƯ - BUỔI CHỜ THÔNG BÁO: Thuật ngữ A-V RHM (TNRHM)
   {
-    id: 'mon-sang-thhh-n6-bu',
-    dayOfWeek: 2,
-    session: 'SÁNG',
-    subject: 'Thực hành Hóa học (Học bù)',
-    shortCode: 'TH Hóa (Bù)',
-    room: 'Phòng C608',
-    groups: ['nhom6'],
-    groupBadge: 'Nhóm 6 (13 SV)',
-    rosterKey: 'nhom6',
-    periods: 'Học bù 1 buổi · 4 tiết · 07/12/2026',
-    startDate: '2026-12-07',
-    endDate: '2026-12-07',
-    totalWeeks: 1,
-    durationText: 'Chỉ ngày 07/12/2026',
-    colorTheme: 'purple'
-  },
-  // THỨ TƯ - CHIỀU: Nhóm 5 học Thực hành Hóa Hữu cơ (C608)
-  {
-    id: 'wed-chieu-thhh-n5',
+    id: 'wed-chotb-tnrhm',
     dayOfWeek: 4,
-    session: 'CHIỀU',
-    subject: 'Thực hành Hóa Hữu cơ',
-    shortCode: 'TH Hóa HC',
-    room: 'Phòng C608',
-    groups: ['nhom5'],
-    groupBadge: 'Nhóm 5 (14 SV)',
-    rosterKey: 'nhom5',
-    periods: '4 tiết/buổi',
-    startDate: '2026-11-30',
-    endDate: '2027-01-02',
-    totalWeeks: null,
-    durationText: 'Bắt đầu từ 30/11/2026',
-    colorTheme: 'purple'
-  },
-  // THỨ NĂM - SÁNG: Nhóm 6 học Thực hành Hóa Hữu cơ (C608)
-  {
-    id: 'thu-sang-thhh-n6',
-    dayOfWeek: 5,
-    session: 'SÁNG',
-    subject: 'Thực hành Hóa Hữu cơ',
-    shortCode: 'TH Hóa HC',
-    room: 'Phòng C608',
-    groups: ['nhom6'],
-    groupBadge: 'Nhóm 6 (13 SV)',
-    rosterKey: 'nhom6',
-    periods: '4 tiết/buổi',
-    startDate: '2026-11-30',
-    endDate: '2027-01-02',
-    totalWeeks: null,
-    durationText: 'Bắt đầu từ 30/11/2026',
-    colorTheme: 'purple'
-  },
-  // THỨ NĂM - CHIỀU: HAT (Tiếng Anh 1) - Phòng C222 (13:00 – 17:05)
-  {
-    id: 'thu-chieu-hat',
-    dayOfWeek: 5,
-    session: 'CHIỀU',
-    subject: 'Tiếng Anh 1 (HAT)',
-    shortCode: 'HAT',
-    room: 'Phòng C222',
+    session: 'CHỜ TB',
+    subject: 'Thuật ngữ A-V RHM (TNRHM)',
+    shortCode: 'Thuật ngữ',
+    room: 'Thông báo sau',
     groups: ['nhom5', 'nhom6'],
     groupBadge: 'Cả lớp (27 SV)',
     rosterKey: 'all',
-    periods: '13:00 – 17:05 · Theo lịch nhà C',
-    startDate: '2026-10-12',
-    endDate: '2026-12-19',
-    totalWeeks: null,
-    durationText: 'Bắt đầu từ 12/10/2026',
-    colorTheme: 'rose',
-    timeRange: '13:00 – 17:05',
-    icsStart: '130000',
-    icsEnd: '170500'
-  },
-  // THỨ NĂM - TỐI: Khởi nghiệp Tin 1 - Phòng D503 (17:30 - chưa rõ giờ kết thúc)
-  {
-    id: 'thu-toi-kntin1',
-    dayOfWeek: 5,
-    session: 'TỐI',
-    subject: 'Khởi nghiệp Tin 1',
-    shortCode: 'KN Tin 1',
-    room: 'Phòng D503',
-    groups: ['nhom5', 'nhom6'],
-    groupBadge: 'Cả lớp (27 SV)',
-    rosterKey: 'all',
-    periods: 'Từ 17:30 (chưa rõ giờ kết thúc)',
-    startDate: '2026-11-30',
-    endDate: '2027-01-03',
-    totalWeeks: null,
-    durationText: 'Bắt đầu từ 30/11/2026',
-    colorTheme: 'teal',
-    timeRange: '17:30 – ?',
-    icsStart: '173000',
-    icsEnd: '200000'
-  },
-  // THỨ SÁU - SÁNG: Tiếng Anh chuyên ngành (Học bù · Kiểm tra nghe ngày 11/12/2026)
-  {
-    id: 'fri-sang-tacn-bu-1112',
-    dayOfWeek: 6,
-    session: 'SÁNG',
-    subject: 'Tiếng Anh chuyên ngành (Học bù · Kiểm tra nghe)',
-    shortCode: 'TACN (KT Nghe)',
-    room: 'Theo thông báo',
-    groups: ['nhom5', 'nhom6'],
-    groupBadge: 'Cả lớp (27 SV)',
-    rosterKey: 'all',
-    periods: 'Học bù · Kiểm tra nghe · 11/12/2026',
-    startDate: '2026-12-11',
-    endDate: '2026-12-11',
-    totalWeeks: 1,
-    durationText: 'Chỉ ngày 11/12/2026',
-    colorTheme: 'indigo'
-  },
-  // THỨ BẢY - SÁNG: TIN 1 (TINT) - Phòng D314
-  {
-    id: 'sat-sang-tint',
-    dayOfWeek: 7,
-    session: 'SÁNG',
-    subject: 'Tin 1 (TINT - Tin học)',
-    shortCode: 'TINT',
-    room: 'Phòng D314',
-    groups: ['nhom5', 'nhom6'],
-    groupBadge: 'Cả lớp (27 SV)',
-    rosterKey: 'all',
-    periods: 'Theo lịch nhà D',
-    startDate: '2026-10-12',
-    endDate: '2026-12-19',
-    totalWeeks: null,
-    durationText: 'Bắt đầu từ 12/10/2026',
-    colorTheme: 'cyan'
-  },
-  // THỨ BẢY - CHIỀU: Lý thuyết Hóa học - Phòng C208
-  {
-    id: 'sat-chieu-lthh',
-    dayOfWeek: 7,
-    session: 'CHIỀU',
-    subject: 'Lý thuyết Hóa học',
-    shortCode: 'LT Hóa học',
-    room: 'Phòng C208',
-    groups: ['nhom5', 'nhom6'],
-    groupBadge: 'Chung N5–N8',
-    rosterKey: null,
-    periods: '4 tiết/buổi',
-    startDate: '2026-10-12',
-    endDate: '2026-12-05',
-    totalWeeks: 8,
-    durationText: '8 tuần (12/10 – 05/12/2026)',
-    colorTheme: 'emerald'
-  },
-  // THỨ BẢY - TỐI: Khởi nghiệp Tin 2 - Phòng D505 (17:30 - chưa rõ giờ kết thúc)
-  {
-    id: 'sat-toi-kntin1',
-    dayOfWeek: 7,
-    session: 'TỐI',
-    subject: 'Khởi nghiệp Tin 2',
-    shortCode: 'KN Tin 2',
-    room: 'Phòng D505',
-    groups: ['nhom5', 'nhom6'],
-    groupBadge: 'Cả lớp (27 SV)',
-    rosterKey: 'all',
-    periods: 'Từ 17:30 (chưa rõ giờ kết thúc)',
-    startDate: '2026-11-30',
-    endDate: '2027-01-03',
-    totalWeeks: null,
-    durationText: 'Bắt đầu từ 30/11/2026',
-    colorTheme: 'teal',
-    timeRange: '17:30 – ?',
-    icsStart: '173000',
-    icsEnd: '200000'
-  },
-  // CHỦ NHẬT - SÁNG: TNRHM (Thuật ngữ A-V RHM) - Học cố định Sáng Chủ Nhật tại Phòng D202
-  {
-    id: 'sun-sang-tnrhm',
-    dayOfWeek: 8,
-    session: 'SÁNG',
-    subject: 'TNRHM (Thuật ngữ A-V RHM)',
-    shortCode: 'TNRHM',
-    room: 'Phòng D202',
-    groups: ['nhom5', 'nhom6'],
-    groupBadge: 'Cả lớp (27 SV)',
-    rosterKey: 'all',
-    periods: 'Cố định Sáng CN',
-    startDate: '2026-10-12',
+    periods: 'Buổi học (Sáng / Chiều) sẽ thông báo sau',
+    startDate: '2026-12-14',
     endDate: '2026-12-20',
     totalWeeks: null,
-    durationText: 'Cố định Sáng Chủ Nhật hàng tuần',
-    colorTheme: 'indigo'
+    durationText: 'Thứ Tư (16/12/2026) · Chờ TB buổi',
+    colorTheme: 'indigo',
+    timeRange: 'Thông báo sau',
+    icsStart: '073000',
+    icsEnd: '110500'
+  },
+  // THỨ NĂM - SÁNG: Thực hành Hóa học Hữu cơ - Phòng C608
+  {
+    id: 'thu-sang-thhh-c608',
+    dayOfWeek: 5,
+    session: 'SÁNG',
+    subject: 'Thực hành Hóa học Hữu cơ',
+    shortCode: 'TH Hóa HC',
+    room: 'Phòng C608',
+    groups: ['nhom5', 'nhom6'],
+    groupBadge: 'Cả lớp (N5 & N6)',
+    rosterKey: 'all',
+    periods: '07:30 – 11:05 · 4 tiết/buổi',
+    startDate: '2026-12-14',
+    endDate: '2027-01-03',
+    totalWeeks: null,
+    durationText: 'Sáng Thứ Năm hàng tuần',
+    colorTheme: 'purple'
+  },
+  // THỨ SÁU - CHIỀU: Thi học kỳ môn Giải phẫu (Chia ca · Thí sinh tự theo dõi)
+  {
+    id: 'fri-chieu-thi-gp',
+    dayOfWeek: 6,
+    session: 'CHIỀU',
+    subject: 'Thi học kỳ: Giải phẫu (Chia ca)',
+    shortCode: 'Thi HK GP',
+    room: 'Theo ca thi',
+    groups: ['nhom5', 'nhom6'],
+    groupBadge: 'Cả lớp (Chia ca)',
+    rosterKey: 'all',
+    periods: 'Chia ca thi · Thí sinh tự theo dõi ca & phòng thi',
+    startDate: '2026-12-18',
+    endDate: '2026-12-18',
+    totalWeeks: 1,
+    durationText: 'Chiều Thứ 6 (18/12/2026) · Tự theo dõi',
+    colorTheme: 'rose',
+    timeRange: 'Chiều · Chia ca',
+    icsStart: '130000',
+    icsEnd: '163500'
   }
 ];
 
@@ -469,13 +340,16 @@ export function evaluateItemStatusOnDate(item: ScheduleItem, targetDateStr: stri
   const isSingleDay = item.startDate === item.endDate;
 
   const isListeningTest = item.subject.includes('Kiểm tra nghe');
+  const isExam = item.subject.toLowerCase().includes('thi học kỳ');
 
   if (targetDate < startDate) {
     return {
       status: 'upcoming',
       active: false,
       label: isSingleDay
-        ? `${isListeningTest ? 'Học bù · KT nghe' : 'Học bù'} ngày ${formatDDMM(startDate)}`
+        ? isExam
+          ? `Thi HK ngày ${formatDDMM(startDate)} (Chia ca)`
+          : `${isListeningTest ? 'Học bù · KT nghe' : 'Học bù'} ngày ${formatDDMM(startDate)}`
         : `Chưa bắt đầu · Học từ ${formatDDMM(startDate)}`,
       textClass: 'text-amber-700 dark:text-amber-400'
     };
@@ -485,7 +359,9 @@ export function evaluateItemStatusOnDate(item: ScheduleItem, targetDateStr: stri
       status: 'ended',
       active: false,
       label: isSingleDay
-        ? `Đã học bù (${formatDDMM(endDate)})`
+        ? isExam
+          ? `Đã thi học kỳ (${formatDDMM(endDate)})`
+          : `Đã học bù (${formatDDMM(endDate)})`
         : `Đã kết thúc (${formatDDMM(endDate)})`,
       textClass: 'text-slate-500 dark:text-slate-400'
     };
@@ -495,12 +371,24 @@ export function evaluateItemStatusOnDate(item: ScheduleItem, targetDateStr: stri
     return {
       status: 'active',
       active: true,
-      label: isListeningTest
+      label: isExam
+        ? `Thi học kỳ · ${formatDDMM(startDate)}/2026 · Tự theo dõi ca thi`
+        : isListeningTest
         ? `Học bù · Kiểm tra nghe · ${formatDDMM(startDate)}/2026`
         : `Học bù · ${formatDDMM(startDate)}/2026`,
-      textClass: isListeningTest
-        ? 'text-rose-700 dark:text-rose-400'
-        : 'text-emerald-700 dark:text-emerald-400'
+      textClass:
+        isExam || isListeningTest
+          ? 'text-rose-700 dark:text-rose-400'
+          : 'text-emerald-700 dark:text-emerald-400'
+    };
+  }
+
+  if (item.session === 'CHỜ TB') {
+    return {
+      status: 'active',
+      active: true,
+      label: 'Chờ thông báo buổi học (Sáng / Chiều)',
+      textClass: 'text-amber-700 dark:text-amber-400'
     };
   }
 
@@ -527,14 +415,23 @@ export function getItemTimeRange(item: ScheduleItem): string {
   if (item.timeRange) return item.timeRange;
   if (item.session === 'SÁNG') return '07:30 – 11:05';
   if (item.session === 'TỐI') return '17:30 – ?';
+  if (item.session === 'CHỜ TB') return 'Thông báo sau';
   return '13:00 – 16:35';
 }
 
 export function getItemIcsTimes(item: ScheduleItem): { start: string; end: string } {
   const defaultStart =
-    item.session === 'SÁNG' ? '073000' : item.session === 'TỐI' ? '173000' : '130000';
+    item.session === 'SÁNG' || item.session === 'CHỜ TB'
+      ? '073000'
+      : item.session === 'TỐI'
+      ? '173000'
+      : '130000';
   const defaultEnd =
-    item.session === 'SÁNG' ? '110500' : item.session === 'TỐI' ? '200000' : '163500';
+    item.session === 'SÁNG' || item.session === 'CHỜ TB'
+      ? '110500'
+      : item.session === 'TỐI'
+      ? '200000'
+      : '163500';
   return {
     start: item.icsStart ?? defaultStart,
     end: item.icsEnd ?? defaultEnd

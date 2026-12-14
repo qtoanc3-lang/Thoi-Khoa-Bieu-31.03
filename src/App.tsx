@@ -142,7 +142,7 @@ const THEME_ACCENTS: Record<
     roomChip: 'bg-indigo-600 text-white',
     groupText: 'text-indigo-900 dark:text-indigo-300',
     dotColor: 'bg-indigo-600',
-    label: 'TNRHM (D202)'
+    label: 'Thuật ngữ (Chờ TB buổi)'
   },
   rose: {
     surface: 'bg-rose-50/95 dark:bg-rose-950/45',
@@ -152,7 +152,7 @@ const THEME_ACCENTS: Record<
     roomChip: 'bg-rose-600 text-white',
     groupText: 'text-rose-900 dark:text-rose-300',
     dotColor: 'bg-rose-600',
-    label: 'HAT (C222)'
+    label: 'Thi HK Giải phẫu (Chia ca)'
   },
   cyan: {
     surface: 'bg-cyan-50/95 dark:bg-cyan-950/45',
@@ -186,13 +186,13 @@ function renderSubjectIcon(colorTheme: ScheduleItem['colorTheme']) {
     case 'emerald':
       return <FlaskConical className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400 shrink-0" />;
     case 'rose':
-      return <Languages className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />;
+      return <Stethoscope className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />;
     case 'cyan':
       return <Laptop className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" />;
     case 'teal':
       return <Laptop className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />;
     default:
-      return <BookOpen className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />;
+      return <Languages className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />;
   }
 }
 
@@ -653,12 +653,12 @@ export default function App() {
 
     ctx.fillStyle = '#e2e8f0';
     ctx.font = '500 18px system-ui, -apple-system, sans-serif';
-    ctx.fillText('Giờ học: Sáng 07:30–11:05 · Chiều 13:00–16:35 (TA đến 17:05) · Tối từ 17:30 (KN Tin 1–2)', width / 2, 190);
+    ctx.fillText('Tất cả các môn khác đã hoàn thành · Chỉ còn Thuật ngữ (T4), TH Hóa HC (Sáng T5) & Thi HK Giải phẫu (Chiều T6)', width / 2, 190);
 
-    // Important note on chemistry, anatomy practical & evening course
+    // Important note on remaining classes & exam
     ctx.fillStyle = '#fed7aa';
     ctx.font = 'bold 17px system-ui, -apple-system, sans-serif';
-    ctx.fillText('⚡ TH Hóa Hữu cơ (P. C608): N5 Chiều T4 | N6 Sáng T5 · Bù TH Hóa N6: Sáng T2 (07/12 · P. C608)', width / 2, 226);
+    ctx.fillText('⚡ T4: Thuật ngữ (chờ TB buổi) · Sáng T5: TH Hóa HC (P. C608) · Chiều T6 (18/12): Thi HK Giải phẫu (chia ca, tự theo dõi)', width / 2, 226);
 
     // Table columns
     const tableTop = headerHeight + 25;
@@ -710,7 +710,8 @@ export default function App() {
       // 2. Buổi
       const isMorning = item.session === 'SÁNG';
       const isEvening = item.session === 'TỐI';
-      ctx.fillStyle = isMorning ? '#fef3c7' : isEvening ? '#e0e7ff' : '#dbeafe';
+      const isTbd = item.session === 'CHỜ TB';
+      ctx.fillStyle = isMorning ? '#fef3c7' : isTbd ? '#e0e7ff' : isEvening ? '#e0e7ff' : '#dbeafe';
       const pillW = 126;
       const pillH = 34;
       const pillX = (colX[1] + colX[2]) / 2 - pillW / 2;
@@ -719,12 +720,12 @@ export default function App() {
       ctx.roundRect(pillX, pillY, pillW, pillH, 8);
       ctx.fill();
 
-      ctx.fillStyle = isMorning ? '#b45309' : isEvening ? '#4338ca' : '#1d4ed8';
+      ctx.fillStyle = isMorning ? '#b45309' : isTbd || isEvening ? '#4338ca' : '#1d4ed8';
       ctx.font = 'bold 18px system-ui, -apple-system, sans-serif';
       ctx.fillText(item.session, (colX[1] + colX[2]) / 2, pillY + 24);
 
-      ctx.fillStyle = isEvening ? '#4338ca' : item.timeRange ? '#be123c' : '#475569';
-      ctx.font = 'bold 15px monospace';
+      ctx.fillStyle = isTbd || isEvening ? '#4338ca' : item.timeRange ? '#be123c' : '#475569';
+      ctx.font = 'bold 14px monospace';
       ctx.fillText(getItemTimeRange(item), (colX[1] + colX[2]) / 2, currentY + 88);
 
       // 3. Môn học
@@ -746,14 +747,8 @@ export default function App() {
 
       if (roomStr.startsWith('C608') || roomStr.startsWith('C606')) {
         ctx.fillStyle = '#7e22ce';
-      } else if (roomStr.startsWith('C402')) {
-        ctx.fillStyle = '#d97706';
-      } else if (roomStr.startsWith('D112')) {
-        ctx.fillStyle = '#1d4ed8';
-      } else if (roomStr.startsWith('C208')) {
-        ctx.fillStyle = '#059669';
-      } else if (item.colorTheme === 'teal') {
-        ctx.fillStyle = '#0f766e';
+      } else if (item.colorTheme === 'rose') {
+        ctx.fillStyle = '#e11d48';
       } else if (item.colorTheme === 'indigo') {
         ctx.fillStyle = '#4f46e5';
       } else {
@@ -774,6 +769,7 @@ export default function App() {
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 18px system-ui, -apple-system, sans-serif';
       const isSingleDay = item.startDate === item.endDate;
+      const isExam = item.subject.toLowerCase().includes('thi học kỳ');
       const startStr = isSingleDay
         ? `Ngày ${formatDDMMYYYY(item.startDate)}`
         : `Từ ${formatDDMMYYYY(item.startDate)}`;
@@ -783,9 +779,11 @@ export default function App() {
       ctx.font = '500 16px system-ui, -apple-system, sans-serif';
       ctx.fillText(
         isSingleDay
-          ? item.subject.includes('Kiểm tra nghe')
-            ? '(Học bù · KT nghe)'
+          ? isExam
+            ? '(Thi HK · Chia ca)'
             : '(Học bù 1 buổi)'
+          : item.session === 'CHỜ TB'
+          ? '(Chờ TB buổi)'
           : item.totalWeeks
           ? `(${item.totalWeeks} tuần)`
           : '(Theo lịch kỳ)',
@@ -814,17 +812,20 @@ export default function App() {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 19px system-ui, -apple-system, sans-serif';
-    ctx.fillText('📍 DANH MỤC PHÒNG HỌC & LƯU Ý PHÂN NHÓM:', colX[0] + 25, footerY + 36);
+    ctx.fillText('📍 LỊCH HỌC & THI CÒN LẠI (CÁC MÔN KHÁC ĐÃ HOÀN THÀNH):', colX[0] + 25, footerY + 36);
 
     ctx.fillStyle = '#334155';
     ctx.font = '500 17px system-ui, -apple-system, sans-serif';
-    ctx.fillText('• TH Hóa Hữu cơ (P. C608): Nhóm 5 học Chiều T4 | Nhóm 6 học Sáng T5 · Bù TH Hóa N6: Sáng T2 (07/12).', colX[0] + 25, footerY + 68);
-    ctx.fillText('• Khởi nghiệp Tin 1 (P. D503 · Tối Thứ 5) & Khởi nghiệp Tin 2 (P. D505 · Tối Thứ 7) từ 17:30.', colX[0] + 25, footerY + 96);
-    ctx.fillText('• Tiếng Anh chuyên ngành (Học bù): Sáng Thứ 6 ngày 11/12/2026 (07:30–11:05 · Kiểm tra nghe).', colX[0] + 25, footerY + 124);
+    ctx.fillText('• Thứ 4 (16/12/2026): Thuật ngữ A-V RHM (TNRHM) — buổi học (Sáng hoặc Chiều) sẽ thông báo sau.', colX[0] + 25, footerY + 68);
+    ctx.fillText('• Sáng Thứ 5 (07:30–11:05): Thực hành Hóa học Hữu cơ tại Phòng C608.', colX[0] + 25, footerY + 96);
 
-    ctx.fillStyle = '#b45309';
+    ctx.fillStyle = '#be123c';
     ctx.font = 'bold 17px system-ui, -apple-system, sans-serif';
-    ctx.fillText('• Lý thuyết: TNRHM (D202 - Sáng CN), Tiếng Anh 1 (C222, đến 17:05), Tin 1 (D314), LT Hóa (C208).', colX[0] + 25, footerY + 152);
+    ctx.fillText('• Chiều Thứ 6 (18/12/2026): Thi học kỳ môn Giải phẫu — chia ca thi (thí sinh phải tự theo dõi ca & phòng).', colX[0] + 25, footerY + 124);
+
+    ctx.fillStyle = '#0f766e';
+    ctx.font = 'bold 16px system-ui, -apple-system, sans-serif';
+    ctx.fillText('• Ghi chú: Tất cả các học phần khác trong Học kỳ I đã hoàn thành.', colX[0] + 25, footerY + 152);
 
     // Save as PNG
     const link = document.createElement('a');
@@ -1153,9 +1154,7 @@ export default function App() {
                     <span className="font-bold text-teal-200">{myStudent.groupLabel}</span>
                   </div>
                   <p className="text-[11px] text-blue-100 mt-0.5 leading-snug">
-                    {myStudent.group === 'nhom5'
-                      ? 'TH Hóa Hữu cơ: Chiều T4 (C608) · KN Tin 1: Tối T5 (D503) · KN Tin 2: Tối T7 (D505)'
-                      : 'TH Hóa Hữu cơ: Sáng T5 (C608) · Bù TH Hóa: Sáng T2 07/12 (C608) · KN Tin 1: Tối T5 (D503) · KN Tin 2: Tối T7 (D505)'}
+                    Còn lại: Thuật ngữ (Thứ 4 · chờ TB buổi) · TH Hóa Hữu cơ (Sáng T5 · C608) · Thi HK Giải phẫu (Chiều T6 18/12 · chia ca, tự theo dõi)
                   </p>
                 </div>
               </div>
@@ -1288,7 +1287,7 @@ export default function App() {
                               className={
                                 item.session === 'SÁNG'
                                   ? 'text-amber-700 dark:text-amber-400'
-                                  : item.session === 'TỐI'
+                                  : item.session === 'TỐI' || item.session === 'CHỜ TB'
                                   ? 'text-indigo-700 dark:text-indigo-400'
                                   : 'text-blue-700 dark:text-blue-400'
                               }
@@ -1358,7 +1357,7 @@ export default function App() {
                               className={
                                 item.session === 'SÁNG'
                                   ? 'text-amber-700 dark:text-amber-400'
-                                  : item.session === 'TỐI'
+                                  : item.session === 'TỐI' || item.session === 'CHỜ TB'
                                   ? 'text-indigo-700 dark:text-indigo-400'
                                   : 'text-blue-700 dark:text-blue-400'
                               }
@@ -1519,7 +1518,7 @@ export default function App() {
           <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               {(
-                ['purple', 'emerald', 'indigo', 'rose', 'cyan', 'teal'] as const
+                ['indigo', 'purple', 'rose'] as const
               ).map((key) => {
                 const item = THEME_ACCENTS[key];
                 return (
@@ -1671,8 +1670,18 @@ export default function App() {
                   .map((it) => renderCourseCellCard(it, colDateObj))
                   .filter(Boolean);
 
+                const tbdCards = SCHEDULE_ITEMS.filter((item) => {
+                  if (item.dayOfWeek !== d.dayOfWeek || item.session !== 'CHỜ TB') return false;
+                  return groupFilter === 'all' || item.groups.includes(groupFilter);
+                })
+                  .map((it) => renderCourseCellCard(it, colDateObj))
+                  .filter(Boolean);
+
                 const hasAnyClass =
-                  morningCards.length > 0 || afternoonCards.length > 0 || eveningCards.length > 0;
+                  morningCards.length > 0 ||
+                  afternoonCards.length > 0 ||
+                  eveningCards.length > 0 ||
+                  tbdCards.length > 0;
 
                 return (
                   <div
@@ -1727,7 +1736,7 @@ export default function App() {
                           <div className="text-[11px] font-extrabold text-blue-700 dark:text-blue-400 mb-1.5 flex items-center gap-1">
                             <Sunset className="w-3.5 h-3.5" />
                             <span>
-                              {d.dayOfWeek === 5 ? 'CHIỀU (13:00 – 17:05 · Tiếng Anh)' : 'CHIỀU (13:00 – 16:35)'}
+                              {d.dayOfWeek === 6 ? 'CHIỀU (Thi chia ca · Tự theo dõi)' : 'CHIỀU (13:00 – 16:35)'}
                             </span>
                           </div>
                           {afternoonCards.length > 0 ? (
@@ -1738,6 +1747,17 @@ export default function App() {
                             </div>
                           )}
                         </div>
+
+                        {/* Buổi chờ thông báo */}
+                        {tbdCards.length > 0 && (
+                          <div>
+                            <div className="text-[11px] font-extrabold text-indigo-700 dark:text-indigo-400 mb-1.5 flex items-center gap-1">
+                              <Clock className="w-3.5 h-3.5" />
+                              <span>CHỜ THÔNG BÁO BUỔI (Sáng / Chiều sẽ thông báo sau)</span>
+                            </div>
+                            <div className="space-y-2">{tbdCards}</div>
+                          </div>
+                        )}
 
                         {/* Buổi Tối (hiển thị khi ngày đó có môn học buổi tối) */}
                         {eveningCards.length > 0 && (
@@ -1809,13 +1829,13 @@ export default function App() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
-                {(['SÁNG', 'CHIỀU', 'TỐI'] as const).map((sessionKey) => (
+                {(['SÁNG', 'CHIỀU', 'CHỜ TB'] as const).map((sessionKey) => (
                   <tr key={sessionKey} className="divide-x divide-slate-200 dark:divide-slate-800">
                     <td
                       className={`p-1.5 sm:p-2 text-center align-middle font-extrabold text-[11px] ${
                         sessionKey === 'SÁNG'
                           ? 'bg-amber-50/70 dark:bg-amber-950/25 text-amber-900 dark:text-amber-300'
-                          : sessionKey === 'TỐI'
+                          : sessionKey === 'CHỜ TB'
                           ? 'bg-indigo-50/70 dark:bg-indigo-950/25 text-indigo-900 dark:text-indigo-300'
                           : 'bg-blue-50/70 dark:bg-blue-950/25 text-blue-900 dark:text-blue-300'
                       }`}
@@ -1823,8 +1843,8 @@ export default function App() {
                       <div className="flex flex-col items-center justify-center gap-0.5 text-center leading-tight">
                         {sessionKey === 'SÁNG' ? (
                           <Sun className="w-4 h-4 text-amber-500 no-print" />
-                        ) : sessionKey === 'TỐI' ? (
-                          <Moon className="w-4 h-4 text-indigo-500 no-print" />
+                        ) : sessionKey === 'CHỜ TB' ? (
+                          <Clock className="w-4 h-4 text-indigo-500 no-print" />
                         ) : (
                           <Sunset className="w-4 h-4 text-blue-500 no-print" />
                         )}
@@ -1832,16 +1852,16 @@ export default function App() {
                         <span className="font-mono text-[9px] font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
                           {sessionKey === 'SÁNG'
                             ? '07:30 – 11:05'
-                            : sessionKey === 'TỐI'
-                            ? 'Từ 17:30'
+                            : sessionKey === 'CHỜ TB'
+                            ? 'Sáng / Chiều'
                             : '13:00 – 16:35'}
                         </span>
                         <span className="text-[8.5px] font-semibold text-slate-500 dark:text-slate-400 leading-tight">
                           {sessionKey === 'SÁNG'
-                            ? '(LT & TH)'
-                            : sessionKey === 'TỐI'
-                            ? '(Chưa rõ kết thúc)'
-                            : '(Tiếng Anh → 17:05)'}
+                            ? '(Thực hành)'
+                            : sessionKey === 'CHỜ TB'
+                            ? '(Thông báo sau)'
+                            : '(Thi chia ca)'}
                         </span>
                       </div>
                     </td>
@@ -1891,30 +1911,30 @@ export default function App() {
             <div className="grid grid-cols-3 gap-2">
               <div className="border border-slate-300 rounded p-1 bg-white">
                 <div className="font-black text-blue-950 uppercase mb-0.5">
-                  📍 ĐỊA ĐIỂM &amp; PHÒNG HỌC
+                  📍 LỊCH CÒN LẠI (CÁC MÔN KHÁC ĐÃ HOÀN THÀNH)
                 </div>
-                <div>&bull; <strong>TH Hóa Hữu cơ (C608):</strong> N5: Chiều T4 | N6: Sáng T5 · <strong>Bù N6:</strong> Sáng T2 (07/12)</div>
-                <div>&bull; <strong>KN Tin 1:</strong> Tối T5 (D503) · <strong>KN Tin 2:</strong> Tối T7 (D505) · <strong>Bù TACN:</strong> Sáng T6 (11/12 · KT nghe)</div>
-                <div>&bull; <strong>LT:</strong> Hóa (C208), TNRHM (D202), HAT (C222), TINT (D314)</div>
+                <div>&bull; <strong>Thuật ngữ A-V RHM:</strong> Thứ 4 (16/12) &mdash; buổi học sẽ thông báo sau</div>
+                <div>&bull; <strong>TH Hóa học Hữu cơ:</strong> Sáng Thứ 5 (07:30&ndash;11:05) &middot; Phòng C608</div>
+                <div>&bull; <strong>Thi HK Giải phẫu:</strong> Chiều Thứ 6 (18/12) &mdash; chia ca (thí sinh tự theo dõi)</div>
               </div>
 
               <div className="border border-slate-300 rounded p-1 bg-white">
                 <div className="font-black text-teal-950 uppercase mb-0.5">
-                  👥 PHÂN NHÓM THỰC HÀNH (27 SV)
+                  👥 PHÂN NHÓM LỚP RM31.03 (27 SV)
                 </div>
                 <div>&bull; <strong>Nhóm 5 (14 SV):</strong> STT 01 &rarr; 14 (Lê Phan An &rarr; Trương Hoàng Hiệp)</div>
                 <div>&bull; <strong>Nhóm 6 (13 SV):</strong> STT 01 &rarr; 13 (Lê Văn Hòe &rarr; Phạm Đường Vũ)</div>
-                <div className="text-amber-800 font-semibold italic mt-0.5">* TH Hóa Hữu cơ (P. C608): N5 học Chiều T4 | N6 học Sáng T5 &amp; bù Sáng T2 (07/12).</div>
+                <div className="text-rose-800 font-semibold italic mt-0.5">* Thi HK Giải phẫu Chiều T6 (18/12) chia ca — thí sinh tự theo dõi ca &amp; phòng thi.</div>
               </div>
 
               <div className="border border-slate-300 rounded p-1 bg-white flex flex-col justify-between">
                 <div>
                   <div className="font-black text-slate-900 uppercase mb-0.5">
-                    ⏰ KHUNG GIỜ HỌC (LT &amp; TH)
+                    ⏰ KHUNG GIỜ &amp; LƯU Ý
                   </div>
-                  <div>&bull; <strong>Lý thuyết:</strong> Sáng 07:30&ndash;11:05 | Chiều 13:00&ndash;16:35 <em>(TA đến 17:05)</em></div>
-                  <div>&bull; <strong>Thực hành:</strong> Sáng 07:30&ndash;11:05 | Chiều 13:00&ndash;16:35</div>
-                  <div>&bull; <strong>Buổi tối (KN Tin 1–2):</strong> Từ 17:30 (T5: D503 · T7: D505, chưa rõ kết thúc)</div>
+                  <div>&bull; <strong>Buổi sáng:</strong> 07:30&ndash;11:05 | <strong>Buổi chiều:</strong> 13:00&ndash;16:35</div>
+                  <div>&bull; <strong>Thuật ngữ (T4):</strong> Theo dõi thông báo buổi học (Sáng / Chiều)</div>
+                  <div>&bull; <strong>Các môn còn lại của HK1:</strong> Đã hoàn thành</div>
                 </div>
                 <div className="text-[8px] text-slate-500 pt-0.5 border-t border-slate-200 flex items-center justify-between">
                   <span>RM31.03 Khoa RHM - HUBT</span>
@@ -1936,10 +1956,10 @@ export default function App() {
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200 dark:border-slate-800">
               <div>
                 <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
-                  Quy Định Học Phần &amp; Phân Nhóm
+                  Lịch Học &amp; Lịch Thi Còn Lại (Cuối HK1)
                 </h3>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                  Khoa Răng Hàm Mặt HUBT · Mã HP Hóa TH: 191393024
+                  Tất cả các học phần khác đã hoàn thành · Khoa Răng Hàm Mặt HUBT
                 </p>
               </div>
               <button
@@ -1951,111 +1971,54 @@ export default function App() {
               </button>
             </div>
 
-            {/* Khung giờ học Lý thuyết & Thực hành */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs tabular-nums">
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1">
-                <div className="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
-                  <span>Giờ học Lý thuyết</span>
-                </div>
-                <div className="text-slate-700 dark:text-slate-300">
-                  • <strong>Buổi sáng:</strong> <span className="font-mono font-bold">07:30 – 11:05</span>
-                </div>
-                <div className="text-slate-700 dark:text-slate-300">
-                  • <strong>Buổi chiều:</strong> <span className="font-mono font-bold">13:00 – 16:35</span>{' '}
-                  <span className="text-rose-700 dark:text-rose-400 font-semibold">
-                    (Môn Tiếng Anh đến 17:05)
-                  </span>
-                </div>
-                <div className="text-slate-700 dark:text-slate-300">
-                  • <strong>Buổi tối:</strong> <span className="font-mono font-bold">Từ 17:30</span>{' '}
-                  <span className="text-teal-700 dark:text-teal-400 font-semibold">
-                    (Khởi nghiệp Tin 1 &amp; 2 — chưa rõ giờ kết thúc)
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1">
-                <div className="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
-                  <span>Giờ học Thực hành</span>
-                </div>
-                <div className="text-slate-700 dark:text-slate-300">
-                  • <strong>Buổi sáng:</strong> <span className="font-mono font-bold">07:30 – 11:05</span>
-                </div>
-                <div className="text-slate-700 dark:text-slate-300">
-                  • <strong>Buổi chiều:</strong> <span className="font-mono font-bold">13:00 – 16:35</span>
-                </div>
-              </div>
+            {/* Trạng thái hoàn thành học kỳ */}
+            <div className="p-3 rounded-xl bg-emerald-50/85 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 text-xs text-emerald-950 dark:text-emerald-200 font-semibold">
+              ✅ Tất cả các môn học phần khác trong Học kỳ I đã hoàn thành. Hiện lớp RM31.03 chỉ còn 3 lịch học và thi dưới đây:
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs tabular-nums">
-              <div className="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 space-y-1">
-                <div className="flex items-center justify-between font-extrabold text-emerald-950 dark:text-emerald-200">
-                  <span>Lý thuyết Hóa học (P. C208)</span>
-                  <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">
-                    4 tiết
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs tabular-nums">
+              <div className="p-3 rounded-xl bg-indigo-50/85 dark:bg-indigo-950/35 border border-indigo-200 dark:border-indigo-800/70 space-y-1">
+                <div className="flex items-center justify-between gap-1 font-extrabold text-indigo-950 dark:text-indigo-200">
+                  <span>Thuật ngữ A-V RHM</span>
+                  <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-indigo-600 text-white shrink-0">
+                    Thứ 4
                   </span>
                 </div>
                 <p className="text-slate-700 dark:text-slate-300">
-                  • <strong>8 tuần</strong> (12/10 – 05/12/2026) · <strong>Chiều Thứ Bảy</strong>
+                  • <strong>Thứ Tư (16/12/2026)</strong> · Cả lớp (27 SV).
+                </p>
+                <p className="text-[11px] font-semibold text-amber-800 dark:text-amber-300">
+                  📌 Buổi học (Sáng hoặc Chiều) sẽ được thông báo sau.
                 </p>
               </div>
 
               <div className="p-3 rounded-xl bg-purple-50/80 dark:bg-purple-950/35 border border-purple-200 dark:border-purple-800/70 space-y-1">
-                <div className="flex items-center justify-between font-extrabold text-purple-950 dark:text-purple-200">
-                  <span>Thực hành Hóa Hữu cơ (P. C608)</span>
-                  <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-purple-600 text-white">
-                    4 tiết
+                <div className="flex items-center justify-between gap-1 font-extrabold text-purple-950 dark:text-purple-200">
+                  <span>TH Hóa học Hữu cơ</span>
+                  <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-purple-600 text-white shrink-0">
+                    P. C608
                   </span>
                 </div>
                 <p className="text-slate-700 dark:text-slate-300">
-                  • <strong>Bắt đầu từ 30/11/2026</strong> ·{' '}
-                  <button
-                    type="button"
-                    onClick={() => openStudentModal('nhom5')}
-                    className="underline font-bold text-purple-900 dark:text-purple-300 cursor-pointer"
-                  >
-                    N5: Chiều T4
-                  </button>{' '}
-                  |{' '}
-                  <button
-                    type="button"
-                    onClick={() => openStudentModal('nhom6')}
-                    className="underline font-bold text-purple-900 dark:text-purple-300 cursor-pointer"
-                  >
-                    N6: Sáng T5
-                  </button>
+                  • <strong>Sáng Thứ Năm (07:30 – 11:05)</strong> · 4 tiết/buổi tại <strong>Phòng C608</strong>.
                 </p>
-                <p className="text-[11px] font-semibold text-amber-800 dark:text-amber-300">
-                  📌 Nhóm 5 học Chiều Thứ 4 (13:00 – 16:35) | Nhóm 6 học Sáng Thứ 5 (07:30 – 11:05) · <strong>Học bù Nhóm 6:</strong> Sáng Thứ 2 ngày 07/12/2026 (P. C608)
+                <p className="text-[11px] font-semibold text-purple-900 dark:text-purple-300">
+                  📌 Nhớ mang áo blouse trắng &amp; tài liệu thực hành.
                 </p>
               </div>
 
-              <div className="p-3 rounded-xl bg-teal-50/85 dark:bg-teal-950/35 border border-teal-200 dark:border-teal-800/70 space-y-1">
-                <div className="flex items-center justify-between font-extrabold text-teal-950 dark:text-teal-200">
-                  <span>Khởi nghiệp Tin 1 &amp; 2</span>
-                  <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-teal-600 text-white">
-                    D503 · D505
+              <div className="p-3 rounded-xl bg-rose-50/85 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/70 space-y-1">
+                <div className="flex items-center justify-between gap-1 font-extrabold text-rose-950 dark:text-rose-200">
+                  <span>Thi HK: Giải phẫu</span>
+                  <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-rose-600 text-white shrink-0">
+                    Chiều T6
                   </span>
                 </div>
                 <p className="text-slate-700 dark:text-slate-300">
-                  • <strong>Cả lớp (27 SV)</strong> · <strong>KN Tin 1:</strong> Tối Thứ Năm (<strong>P. D503</strong>) | <strong>KN Tin 2:</strong> Tối Thứ Bảy (<strong>P. D505</strong>) từ <strong>17:30</strong> <em>(chưa rõ giờ kết thúc)</em>.
-                </p>
-              </div>
-
-              <div className="p-3 rounded-xl bg-indigo-50/85 dark:bg-indigo-950/35 border border-indigo-200 dark:border-indigo-800/70 space-y-1">
-                <div className="flex items-center justify-between font-extrabold text-indigo-950 dark:text-indigo-200">
-                  <span>Tiếng Anh chuyên ngành (Học bù)</span>
-                  <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-indigo-600 text-white">
-                    11/12/2026
-                  </span>
-                </div>
-                <p className="text-slate-700 dark:text-slate-300">
-                  • <strong>Cả lớp (27 SV)</strong> · Học bù vào <strong>Sáng Thứ Sáu ngày 11/12/2026</strong> (07:30 – 11:05).
+                  • <strong>Chiều Thứ Sáu (18/12/2026)</strong> · Thi học kỳ chia ca.
                 </p>
                 <p className="text-[11px] font-semibold text-rose-700 dark:text-rose-300">
-                  📌 Lưu ý: Buổi <strong>Sáng Thứ Sáu (11/12/2026)</strong> sẽ có <strong>Kiểm tra nghe</strong> (buổi học bù Chiều Thứ Tư đã hủy).
+                  📌 Quan trọng: Chia ca thi — thí sinh phải tự theo dõi ca thi và phòng thi của mình.
                 </p>
               </div>
             </div>
@@ -2683,7 +2646,7 @@ export default function App() {
                                 className={`inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${
                                   isMorning
                                     ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                                    : isEvening
+                                    : isEvening || item.session === 'CHỜ TB'
                                     ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300'
                                     : 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
                                 }`}
@@ -2692,7 +2655,7 @@ export default function App() {
                               </span>
                               <div
                                 className={`font-mono text-[9.5px] font-semibold mt-0.5 ${
-                                  isEvening
+                                  isEvening || item.session === 'CHỜ TB'
                                     ? 'text-indigo-700 dark:text-indigo-400 font-bold'
                                     : item.timeRange
                                     ? 'text-rose-700 dark:text-rose-400 font-bold'
@@ -2723,14 +2686,8 @@ export default function App() {
                                 className={`inline-block px-2 py-1 rounded-lg font-mono font-black text-xs shadow-2xs ${
                                   roomClean.startsWith('C608') || roomClean.startsWith('C606')
                                     ? 'bg-purple-100 text-purple-900 dark:bg-purple-900/60 dark:text-purple-200 border border-purple-300 dark:border-purple-700'
-                                    : roomClean.startsWith('C402')
-                                    ? 'bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200 border border-amber-300 dark:border-amber-700'
-                                    : roomClean.startsWith('D112')
-                                    ? 'bg-blue-100 text-blue-900 dark:bg-blue-900/60 dark:text-blue-200 border border-blue-300 dark:border-blue-700'
-                                    : roomClean.startsWith('C208')
-                                    ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700'
-                                    : item.colorTheme === 'teal'
-                                    ? 'bg-teal-100 text-teal-900 dark:bg-teal-900/60 dark:text-teal-200 border border-teal-300 dark:border-teal-700'
+                                    : item.colorTheme === 'rose'
+                                    ? 'bg-rose-100 text-rose-900 dark:bg-rose-900/60 dark:text-rose-200 border border-rose-300 dark:border-rose-700 font-sans text-[11px]'
                                     : item.colorTheme === 'indigo' && roomClean.length > 6
                                     ? 'bg-indigo-100 text-indigo-900 dark:bg-indigo-900/60 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-700 font-sans text-[11px]'
                                     : 'bg-sky-100 text-sky-900 dark:bg-sky-900/60 dark:text-sky-200 border border-sky-300 dark:border-sky-700'
@@ -2749,9 +2706,11 @@ export default function App() {
                               </div>
                               <div className="text-[10px] text-slate-400">
                                 {item.startDate === item.endDate
-                                  ? item.subject.includes('Kiểm tra nghe')
-                                    ? '(Học bù · KT nghe)'
+                                  ? item.subject.toLowerCase().includes('thi học kỳ')
+                                    ? '(Thi HK · Chia ca)'
                                     : '(Học bù 1 buổi)'
+                                  : item.session === 'CHỜ TB'
+                                  ? '(Chờ TB buổi)'
                                   : item.totalWeeks
                                   ? `(${item.totalWeeks} tuần thực học)`
                                   : '(Theo lịch kỳ)'}
@@ -2768,28 +2727,19 @@ export default function App() {
               {/* Important Notices Box matching user instructions */}
               <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs space-y-1 text-amber-950 dark:text-amber-200">
                 <div className="font-extrabold flex items-center gap-1.5 text-amber-900 dark:text-amber-300">
-                  <span>📌 LƯU Ý PHÂN PHÒNG HỌC &amp; THỰC HÀNH LỚP RM31.03:</span>
+                  <span>📌 LƯU Ý LỊCH HỌC &amp; THI CÒN LẠI LỚP RM31.03:</span>
                 </div>
                 <div className="text-[11px] leading-relaxed">
-                  • <strong>Giờ học Lý thuyết:</strong> Sáng <strong>07:30 – 11:05</strong> | Chiều <strong>13:00 – 16:35</strong> <strong className="text-rose-700 dark:text-rose-300">(môn Tiếng Anh 1 học đến 17:05)</strong> | Tối từ <strong>17:30</strong>.
+                  • <strong>Trạng thái học kỳ:</strong> Tất cả các môn học phần khác trong Học kỳ I đã hoàn thành.
                 </div>
                 <div className="text-[11px] leading-relaxed">
-                  • <strong>Giờ học Thực hành:</strong> Sáng <strong>07:30 – 11:05</strong> | Chiều <strong>13:00 – 16:35</strong>.
+                  • <strong>Thuật ngữ A-V RHM (TNRHM):</strong> Học vào <strong className="text-indigo-800 dark:text-indigo-300">Thứ 4 (16/12/2026) — buổi học (Sáng hoặc Chiều) sẽ được thông báo sau</strong>.
                 </div>
                 <div className="text-[11px] leading-relaxed">
-                  • <strong>Thực hành Hóa Hữu cơ (P. C608):</strong> <strong className="text-rose-700 dark:text-amber-300">Nhóm 5 học Chiều Thứ 4 (13:00 – 16:35) | Nhóm 6 học Sáng Thứ 5 (07:30 – 11:05)</strong> · <strong>Học bù TH Hóa Nhóm 6:</strong> Sáng Thứ 2 ngày 07/12/2026 (07:30 – 11:05 · P. C608).
+                  • <strong>Thực hành Hóa học Hữu cơ (P. C608):</strong> Học vào <strong className="text-purple-800 dark:text-purple-300">Sáng Thứ 5 (07:30 – 11:05) tại Phòng C608</strong>.
                 </div>
-                <div className="text-[11px] leading-relaxed">
-                  • <strong>Khởi nghiệp Tin 1 &amp; 2:</strong> <strong className="text-teal-800 dark:text-teal-300">KN Tin 1 — Tối Thứ 5 (P. D503) | KN Tin 2 — Tối Thứ 7 (P. D505)</strong>, bắt đầu từ 17:30 (chưa rõ giờ kết thúc).
-                </div>
-                <div className="text-[11px] leading-relaxed">
-                  • <strong>Tiếng Anh chuyên ngành (Học bù):</strong> <strong className="text-indigo-800 dark:text-indigo-300">Sáng Thứ 6 ngày 11/12/2026 (07:30–11:05 — Kiểm tra nghe)</strong>.
-                </div>
-                <div className="text-[11px] leading-relaxed">
-                  • <strong>Danh mục phòng lý thuyết:</strong> Thuật ngữ A-V RHM (P. D202 - Sáng CN), Tiếng Anh 1 HAT (P. C222), Tin học 1 TINT (P. D314), LT Hóa học (P. C208).
-                </div>
-                <div className="text-[11px] leading-relaxed text-rose-700 dark:text-amber-300 font-semibold">
-                  • <strong>Lịch môn TNRHM:</strong> Cả lớp (27 SV) học cố định vào <strong>Sáng Chủ Nhật hàng tuần (07h30 – 11h05) tại Phòng D202</strong>.
+                <div className="text-[11px] leading-relaxed text-rose-700 dark:text-rose-300 font-semibold">
+                  • <strong>Thi học kỳ môn Giải phẫu:</strong> Thi vào <strong>Chiều Thứ 6 ngày 18/12/2026 — chia ca thi (thí sinh phải tự theo dõi ca thi và phòng thi)</strong>.
                 </div>
               </div>
             </div>
